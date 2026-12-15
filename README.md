@@ -1,6 +1,6 @@
 # The Isolation Game Beyond the 3/7 Bound
 
-**DFMRzzz · Research coordination · Preprint v1.0-rc3**
+**DFMRzzz · Research coordination · Preprint v1.0-rc4**
 
 [English paper](paper/Q1955-full-en.pdf) · [中文版](README.zh-CN.md) · [Proof index](PROOF-INDEX.md)
 

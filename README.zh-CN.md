@@ -1,6 +1,6 @@
 # 超越 3/7 界的隔离博弈
 
-**DFMRzzz · 研究统筹 · 预印本 v1.0-rc3**
+**DFMRzzz · 研究统筹 · 预印本 v1.0-rc4**
 
 [中文长稿](paper/Q1955-full-zh.pdf) · [一页导读](paper/Q1955-guide-zh.pdf) · [英文长稿](paper/Q1955-full-en.pdf)
 

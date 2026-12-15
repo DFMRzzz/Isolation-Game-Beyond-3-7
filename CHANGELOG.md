@@ -1,3 +1,7 @@
+# v1.0-rc4
+
+Add a formal citation to Tony Newton’s Zenodo report (DOI 10.5281/zenodo.24876680) in both languages. The primary text remains unverified. No changes to mathematical claims or proofs.
+
 # v1.0-rc3
 
 Credit DFMRzzz for research coordination. Update citation metadata, licence status and bilingual entry points. Mathematical claims are unchanged. The evidence folder preserves earlier records.
