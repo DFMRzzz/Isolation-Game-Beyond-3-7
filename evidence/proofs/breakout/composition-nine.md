@@ -1,0 +1,5 @@
+# Compositional substitution fails / 两先手值相同仍不能替换
+
+In this rechecked nine-vertex example A is a spider with arm lengths 2,1,1; B is the path P5; C is P4. All graphs and combinations here are unmarked forests. Individually each has ordered pair (D,S)=(1,2). A disjoint union C has (3,3); B disjoint union C has (3,4). Four disjoint copies of the two respective assemblies have (12,12) and (13,13). This public witness is an independent reconstruction; the original Breakout write-up has not been fully recovered in this stage, so it is not attributed label-for-label to that original file.
+
+The labels and all assertions are in data/composition-nine.json. The checker uses remaining edges and an unordered multiset of independent block states. It allows a move at any vertex whose closed neighbourhood hits an active edge then toggles the starter by minimax recurrence. Repeating an equal-starting-value forest pool preserves its exact count by the independent equal-pool lemma; the two four-pool types can therefore be repeated on orders divisible by 36. No connection edge is added here. Connecting ports generally changes the graph and needs its own comparison argument.

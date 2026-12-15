@@ -1,0 +1,35 @@
+\section{The 54-vertex tree module}\label{sec:w54}
+\subsection{The tree, port and proof interface}
+Let \(W\) have two roots numbered 0 and 23. Root 0 has a leaf 1 and neighbours \(2,9,16\). Root 23 has a two-edge tail \(23,24,25\) and neighbours \(26,33,40,47\). Join 2 to 26. At each
+\[
+ c\in\{2,9,16,26,33,40,47\}
+\]
+attach two private paths \(c,c+1,c+2,c+3\) and \(c,c+4,c+5,c+6\). This describes every label from 0 to 53. The edges joining the two rooted halves make one tree with 53 edges. The port is vertex \(1\), not the opposite tail tip \(25\). In the comparison game mark vertex 1 only. Moves still use all vertices of the original tree.
+
+At a position \(R\), write \(d=D(R)\). A recoverable ticket requires \(S(R)=d+1\). For every legal D move with successor \(A\) satisfying \(D(A)=d-2\), the ticket must provide one legal S reply to a successor \(B\) with a recoverable ticket and \(D(B)=d-2\). A D move lowering \(D\) by at most one has no forced reply for this certificate. The ticket claim is finite: each reply deletes active edges before the next ticket. The marked root position has \(d=23\) and \(S=24\), and its entire recoverable ticket is verified by the included certificate. The certificate makes no claim about an uncovered port after connecting real boards.
+
+\subsection{Counting across the entire game}
+\begin{theorem}\label{thm:w54}
+For every \(h\ge1\), join \(h\) copies of \(W\) at their port vertices using any tree as skeleton. The resulting real tree \(T_h\) satisfies
+\[
+ D(T_h)\ge23h+\lfloor h/2\rfloor,\qquad
+ S(T_h)\ge23h+\lceil h/2\rceil .
+\]
+Consequently \(c_{\Tclass}\ge47/108\), and the same lower bound holds in \(\Gclass\).
+\end{theorem}
+\begin{proof}
+Cover every port for comparison. The new edges are inactive; a move at a port adds only already covered port vertices in other boards to its neighbourhood. Thus both starters on the marked tree have the same values as the genuine disjoint sum of the marked W boards, and continuation transfers a lower bound to the white tree.
+
+Set \(\Phi=\sum_iD(R_i)\) and keep one ticket on each initial board. A legal D move on a forest changes its local \(D\) by at most two: \(S(A)\ge D(R)-1\) by the minimizing recurrence, and \(D(A)\ge S(A)-1\). When it loses two in a ticketed board, follow the certified reply: the pair drops \(\Phi\) by exactly two and the ticket remains. In a board without a ticket, a D move costing two has \(S(A)=D(R)-1\) by the same inequalities. An S optimal reply there leaves \(D(B)=S(A)-1=D(A)\); this pair also costs only two. These cases leave no unused S turn.
+
+Otherwise a D move has cost at most one; retire its local ticket if it had one. If another ticket remains, S redeems one by an optimal move on its board. Such a move leaves \(D(B)=S(R)-1=D(R)\): it uses a real move without any loss of potential. With no tickets left, S can take an optimal move in any live board at a cost of at most one, since every partially marked forest has \(D\le S\). If S starts she redeems a ticket before the first D move. Until tickets run out, each D move can retire at most one and then S redeems one if any remains, with the sole exception of compulsory replies that need not retire any. Terminal tickets cannot survive, since their board is nonempty. Hence there are at least \(\lfloor h/2\rfloor\) redemptions with D starting, \(\lceil h/2\rceil\) with S starting. Initial potential is \(23h\), terminal potential zero, and every other real move pays at most one on average by the accounting above. In particular no game ends just after a cost-two D move, because its local successor has \(S(A)=D(R)-1\ge1\). This proves the inequalities.
+
+For a nonmultiple order \(n=54h+r\), \(0\le r<54\), attach an \(r\)-vertex tail to a port. In the comparison cover the ports and all added vertices. The same internal hit sets survive, proving the all-order lower limit. All these trees of order at least three have no \(K_2\) component and so belong to \(\Gclass\). The module itself has leaves and high-degree roots, so this construction gives neither an \(\Hclass\) nor a \(\Tthree\) lower bound.
+\end{proof}
+
+\subsection{Verifier and negative control}
+The input is a numbered edge list and the proposed table of ticketed masks, their exact \(D\) values and forced replies. Form incidence masks and for every vertex the union of incidence masks over its original closed neighbourhood. A successor is obtained by clearing its hit mask. Rooted branch isomorphisms of the original tree may permute equal child branches. Encode child types by recursively sorted parenthesis words; canonicalize descendant branches first and sort masks only inside equal-type groups. This quotient is a permutation of original hit sets, not a contraction of the active graph. Conversely, different active branches may share a legal move through a covered vertex. For safe decomposition use the interference relation on active edges: two edges are adjacent if one original vertex hits both. Distinct interference components have disjoint move effects. A component with equal starting values is integer-priced by Section~4 and can be subtracted from both targets. These components are themselves realizable as partially marked forests: keep their active endpoints uncovered and mark other vertices.
+
+Threshold search checks \((R,J,k)\), the assertion that starter \(J\) has value at least \(k\). A D threshold universally quantifies legal outgoing successors with the S threshold \(k-1\); an S threshold existentially quantifies the D threshold \(k-1\). The empty mask has value zero. A list of pairwise noninterfering edges gives a lower bound of its length; a cover by \(g\) hit masks gives upper bounds \(2g-1\) and \(2g\) for D and S respectively, because D can play each still-needed cover move on his turns. The forest order and the one-step starter gap transfer stored bounds. Every checked ticket verifies the exact pair \((d,d+1)\); exactness uses both the attainable threshold and failure of the next threshold. Then it enumerates all original legal D labels, buckets identical normalized successors, and checks the supplied S reply at every cost-two successor. This is stricter than checking an author's list of dangerous openings.
+
+In the included replay, 47 positive policy states account for 2,024 original D labels, 729 distinct normalized successors and 94 forced repair entries. The root values are \(23,24\); replay can regenerate the very same bytes. Deleting a forced reply is rejected, even though the graph and its claimed root values are unchanged. These counts are for the supplied policy verifier; searches that visit failed or additional states can have different totals. The companion archive gives the command, source code, edge list and mode-specific replay logs.

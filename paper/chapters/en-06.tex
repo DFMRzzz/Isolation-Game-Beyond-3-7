@@ -1,0 +1,302 @@
+\section{A uniform gap below four ninths for trees}\label{sec:strict}
+
+A move covering a large neighbourhood looks profitable. Yet the next reply can be very cheap: Staller may select a covered vertex and shorten a white path by just one vertex. We need to understand when these cheap moves are available, not just how much is left to cover.
+
+\begin{theorem}\label{thm:tree-gap}
+There are absolute constants \(\varepsilon>0\) and \(C<\infty\) such that every tree \(T\) of order \(n\ge3\) satisfies
+\[
+ \max\{D(T),S(T)\}\ \le\ (4/9-\varepsilon)n+C.
+\]
+For either starter even the upper limit of the normalized maximum is strictly below \(4/9\). No explicit \(\varepsilon\) is asserted.
+\end{theorem}
+
+\paragraph{Proof map.} The arrows indicate dependencies, not successive phases of a single play.
+\[
+\begin{array}{c}
+ \text{early weights}\longrightarrow\text{two tail estimates}\longrightarrow 4/9\\
+ \downarrow\\
+ \Delta\le12:\quad\text{sparse exceptions}\longrightarrow\text{sparse initial marks}\\
+ \downarrow\\
+ \text{forced tail counts}\longrightarrow\text{balanced pools}\longrightarrow\text{contradiction}\\
+ \downarrow\\
+ \text{remove high degrees}\longrightarrow\text{uniform gap}.
+\end{array}
+\]
+A hypothetical sequence approaching the finite baseline has to be nearly tight against \emph{every} strategy of Dominator. By changing strategies on the same starting trees we first force the number of initial marks to be sublinear, then force a special terminal configuration, and finally beat that configuration. This avoids passing from strict finite inequalities to a uniform one without justification.
+
+\subsection{Blocks, boards and marks}\label{sec:tree-boards}
+White vertices are endpoints of live edges. Nonwhite vertices adjacent to white ones are blue, and the others red. Write \(W,B\) also for the counts. A move at \(x\) deletes \(N[x]\) from the white set and then discards induced isolates. Keep the edges with a white endpoint. Every white vertex retains \emph{all} its original neighbours, and the degree of a blue vertex counts white neighbours only. Legal moves are exactly the white and blue vertices.
+
+Contract each white component, called a \emph{block}, to one vertex. The resulting incidence graph is a forest, and a blue vertex touches each block at most once. Its connected components, expanded back, are called \emph{boards}. Distinct boards are independent games; distinct white blocks need not be. Any union of boards is a pool. For the remaining lengths \(d,s\) in a forest we use \(d\le s\le d+1\), and for independent pools \(s(\bigcup_i P_i)\le\sum_i s(P_i)\); a pool with \(d=s\) is exactly additive. These facts follow also from the forest case of Section~\ref{sec:prices}. Retained blue vertices are precovered and still playable. Discarded edges cannot couple two boards, since both ends are nonwhite.
+
+For a vertex \(r\), count original paths \(r u v w\) with \(u,v,w\) white and \(\deg_T v=2,\deg_T w=1\), counting each \(u\) only once. They are \emph{clean arms} if \(\deg_T u=2\) and \emph{fork arms} otherwise; write \(k(r),q(r)\) for their counts. Both only decrease. A white \(r\) is marked if \(k(r)\ge2\) or \(q(r)\ge3\); \(M\) is the initial marked set, \(m=|M|\). These are structural marks, not precoverage. For blue \(r\), a clean arm is precisely a white \(P_3\) with sole blue neighbour \(r\) at one end. A block of order at least four is large. A blue vertex of degree one is private; call it private to \(P_i\) if its only white neighbour is in a block \(P_i\). For \(n\ge4\) every small block touches a blue vertex, by connectivity.
+
+\subsection{The finite baseline and the two tail estimates}\label{sec:tree-base}
+\begin{theorem}\label{thm:tree-baseline}
+For every tree of order \(n\ge3\), \(9D(T)\le4n\) and \(9S(T)\le4n+4\).
+\end{theorem}
+\begin{proof}
+Both lengths are one at order three. Henceforth \(n\ge4\). With a large block present, assign white vertices 8, red vertices 0, and blue vertices the following weights in order of priority:
+\begin{enumerate}
+\item 2 if private to \(P_2\);
+\item 6 if \(k=2\), or \(q\ge3\), or \(k=0\) and the vertex touches a block containing a marked white vertex;
+\item 4 otherwise.
+\end{enumerate}
+The \emph{drop} is the decrease in total weight. An old blue vertex cannot gain if its clean-arm count is unchanged: the reachable white blocks only shrink, and a private neighbour of \(P_2\) stays so or disappears. A clean arm can be lost only by playing its blue root (which goes red) or by a white move inside its isolated \(P_3\). In the latter case only this one old blue vertex can gain, by at most 2. No such gain occurs on a blue move or a move inside a large block. This observation continues to hold in the tail.
+
+Every S move drops at least 8. A white move pays for itself, or at least \(24-2\) if a clean arm is taken. A blue move hitting a \(P_2\) or the middle of a \(P_3\) collects that whole block; hitting an end of \(P_3\) pays at least \(4+8-2=10\). If it hits only large blocks its own weight is 6 or 4. In the first case we get \(6+8-6\); in the second none of these blocks contains a mark, and a newly blue vertex there cannot weigh 6, giving \(4+8-4\).
+
+D uses the following list in order, with the same weights through S's reply.
+\begin{enumerate}
+\item At a white \(r\) with \(q\ge3\), if a fork head \(u\) has at least three white neighbours, play \(u\). The three arm vertices go red and two more whites each pay at least 2, giving 28. Otherwise all these heads have only \(r,v\) white. If \(r\) has at least four white neighbours, play \(r\): three heads become private to \(P_2\), giving \(8+3\cdot6+2=28\). With exactly three white neighbours the block has just ten vertices. Play one head; the root goes blue with \(k=0,q=2\), touching only the two remaining \(P_3\)'s. This gives \(24+4\).
+\item At white \(k=2\) play a clean head. The root retains one arm, \(q\le2\), and weighs 4, so the drop is 28.
+\item At white \(k\ge3\) play the root unless it has exactly three clean arms and no other white neighbour. This gives at least \(\min(8+24,8+18+2)=28\).
+\item In an unmarked large block take the centre of a star for at least 32, or the third vertex \(c\) of a white diameter \(a,b,c,d,\dots\). Every white neighbour of \(b\) other than \(c\) is a leaf by maximality. At least \(a,b,c\) turn red and \(d\) pays at least 4 by absence of marks.
+\item All remaining large blocks are pure \(Y\)'s: a centre with three clean arms. A centre pays \(8+3\cdot6=26\). Now S pays at least 10. A white move clears a small block or pays \(8+2\); a blue move touching a small block pays at least 10. A blue move touching only \(Y\)'s must hit a centre. It starts at weight 6, and the hit centre becomes blue of weight 4 (\(k=3,q=0\)).
+\end{enumerate}
+A D--S pair pays at least 36, and a final lone D at least 26. Switch weights only before a D turn with no large block. This is the tail, and it cannot return to the early stage.
+
+\paragraph{Simultaneous tail proof.}
+The following argument proves two estimates, \emph{separately}, by the same cases. Use white weight 8 or 6, respectively; each private blue at \(P_2,P_3\) weighs 2, 3 respectively; every other blue weighs 6 for \(k=2\) or \(q\ge3\), and 4 otherwise. The switch to the first tail potential costs nothing: private blue at \(P_3\) decreases from 4 to 3 and there are no white marks. We claim that from this D turn the respective potentials pay 18 or 14 per move. In this paragraph pairs \((x,y)\) are the two drops, \emph{not} the two starters.
+
+A blue move at an end of \(P_3\) gains \((6,4)\) there, leaving a private blue at \(P_2\); hitting its middle or any \(P_2\) collects the block. A white move collects its block. Thus S pays at least \((9,7)\), and \((16,12)\) unless using a private blue to shorten a \(P_3\): a blue of degree at least two gives at least \((4+2\cdot6,4+2\cdot4)\). Equality at the smaller bound cannot create a new private blue at \(P_3\), since that would cost another unit.
+
+\emph{Ordinary pairs.} D first takes any of the following opportunities for a drop of at least \((27,21)\).
+\begin{itemize}
+\item Collect a \(P_3\) with a private blue. It pays \((24,18)+(3,3)\). If it is a clean arm its unique blue neighbour is that private blue. At a degree-two blue of weight 6 collect one of its two clean arms, reducing 6 to 3.
+\item Play a blue vertex of degree at least two hitting the middle of a \(P_3\), or hitting two \(P_2\)'s, or of degree at least three hitting a \(P_2\). The bounds are \((34,26),(36,28),(32,24)\).
+\item Collect a \(P_3\) touching at least three degree-two blues. Each loses at least one; there is no clean-arm gain.
+\end{itemize}
+A blue of degree at least four pays \((28,20)\); either a private blue at \(P_3\) is created, paying at least one more, or S pays \((16,12)\). At a degree-two blue joining a \(P_2\) and \(P_3\), take the \(P_3\) for at least \((26,20)\). Another degree-two neighbour adds at least one; without one, no private blue at \(P_3\) is created. If only \(P_2\)'s remain they now have only private blues and each move pays at least \((18,14)\). Take any \(P_3\) with no degree-two blue neighbour for at least \((22,16)\), allowing a gain of two. There is no new private blue at \(P_3\) and S pays \((16,12)\).
+
+\emph{Two degree-two neighbours.} Each remaining \(P_3\) touches one or two degree-two blues and otherwise degree-three blues, all at endpoints. If two, collect that block for \((26,20)\), making exactly two private blues at distinct other \(P_3\)'s; equality of their partners would make a cycle. Unless S pays at least \((10,8)\), S uses up just one such private blue and makes none. Collect the other partner for \((27,21)\). If that makes another private blue at \(P_3\), this third move pays an extra unit, and
+\[
+ (26,20)+(9,7)+(28,22)+(9,7)=(72,56).
+\]
+Otherwise the fourth move pays \((16,12)\), more than enough.
+
+\emph{Matching case.} Each \(P_3\) now has a unique degree-two neighbour pairing it with its partner. A degree-three blue \(r\) must exist, else a pair is just two clean arms, already handled. Its three blocks belong to different pairs in distinct branches when \(r\) is removed from the incidence forest. Play \(r\). Let \(e\) count the blocks where the hit endpoint also touches the pairing blue. We get \((22,16)+(e,e)\) and exactly \(e\) private blues at partner \(P_3\)'s. The other pairing blues join \(P_2\) to \(P_3\). Each other affected blue loses at most one neighbour by acyclicity.
+
+If \(e=0\), or S does not shorten a partner by a private blue, S pays \((16,12)\). Otherwise S pays at least \((9,7)\), consumes one private blue and creates none: the other neighbours of that partner were degree three and unaffected, or there would be a cycle through this pair or through \(r\). The same reasoning applies to the partner in any untouched branch.
+\begin{itemize}
+\item For \(e=1\), collect the partner in a still mixed pair; for \(e=2\), collect the partner with the remaining private blue. No new private blue at \(P_3\) appears. The totals are at least
+\[
+\begin{aligned}
+ (23,17)+(9,7)+(26,20)+(16,12)&=(74,56),\\
+ (24,18)+(9,7)+(27,21)+(16,12)&=(76,58).
+\end{aligned}
+\]
+\item For \(e=3\), if \(r\) weighs 6 the first pair suffices. Otherwise \(q(r)<3\). All three hit endpoints have original degree at least three, and their middle neighbours have original degree two, since a blue at a middle was already handled. At least one far endpoint is not an original leaf, else \(q(r)\ge3\). It has an extra blue neighbour \(z\), necessarily degree three. A cycle would result if either prior move had reduced its degree. It now touches a \(P_2\); playing it gives at least \((32,24)\), hence a total of at least \((25,19)+(9,7)+(32,24)+(9,7)=(75,57)\).
+\end{itemize}
+Extend only a deficient two-move group; a partner is then still present. A missing fourth move leaves at least \((54,42)\) for three, and each prescribed D move that could end a group immediately pays at least \((18,14)\). Thus from \emph{any} reachable D turn the first scale pays 18 per move, and in the tail the second scale pays 14. From all white this gives \(18D(T)\le8n\). A first S move pays at least 10, since it takes its own vertex and at least one neighbour. Now \(18(S(T)-1)\le8n-10\), as required.
+\end{proof}
+
+\subsection{Testing a putative near-extremal sequence}\label{sec:tree-tests}
+Suppose for now that \(\Delta(T)\le12\) and there is a sequence with \(n\to\infty\) and
+\[
+ \delta=4n/9-D(T)=o(n).
+\]
+In each new test D starts afresh from all white on the same trees. Commit to the stated prefix strategy, then play optimally; use a longest S response to that whole policy. Its length is at least \(D(T)\). Whenever groups pay 18 per move and the remaining potential suffices for the same rate, the total surplus, including any weight decrease at a phase change, is at most \(18\delta\). Thus groups with a positive integral surplus number \(O(\delta+1)\), allowing an unfinished last group. All constants below are independent of the sequence. Each move changes white status within distance two, so a bounded number of moves spoils only boundedly many fixed-radius patterns. A remote blue vertex can nevertheless lose weight: we count those losses separately.
+
+\begin{lemma}\label{lem:tree-rich}
+There are \(O(\delta+1)\) initial vertices of either of the following types: (i) \(k\ge4\), or \(k=3\) with at least two neighbours outside its clean arms; (ii) \(q\ge3\) with a fork direction (a component after deleting the root) containing no other member of \(M\).
+\end{lemma}
+\begin{proof}
+Test each type separately with the original early weights. While a target has a wholly white radius-four ball, play its root in (i), getting at least \(8+6k+2(\deg_T r-k)\ge30\), or its specified fork head \(u\) in (ii). The latter gives 24 on the arm, 2 at the root, and 4 at another white neighbour of \(u\) outside the arm and root. Indeed after \(u\) leaves the white set that neighbour cannot become a heavy blue: its outward components are unmarked and its own \(k,q\) did not qualify initially. The S reply pays 8. Every full pair earns at least two extra units, and the last D move is harmless. At the stopping time every target ball has been spoiled, proving the count.
+\end{proof}
+
+\begin{lemma}\label{lem:tree-lock}
+The number of initial roots with \(k=2,q\le2\) is \(O(\delta+1)\).
+\end{lemma}
+\begin{proof}
+Use the original weights again. A target is fresh if it and its two clean arms are white. A normal cut takes a clean head, leaving the root blue of weight 4, with one clean arm; the drop is at least 28. Call a blue created in this way locked until that arm is lost; all other live blues are mobile. At the start of each pair stop if no target is fresh. Otherwise take a legal move dropping at least 30 if one exists. Failing this, cut a fresh root at original distance at least seven from \emph{every} mobile blue; stop if none exists.
+
+Call a full pair good if its drop is 36. There are only \(O(\delta+1)\) other pairs or terminal exceptions. A good D move is a cut of drop 28 and cannot damage a locked private arm. A good S move of drop 8 cannot be white or touch a small block, nor be a blue of degree at least two. Indeed a heavy blue then pays \(6+2+2\); a light blue without a clean arm hits only unmarked blocks and pays \(4+4+4\), and one with a clean arm pays still more than 8. Thus S merely slides: a mobile blue \(x\) goes red, its unique white neighbour \(y\) becomes blue of the same weight, and nothing else loses weight or whiteness. Only exceptional pairs can initiate new mobile tracks or unlock old locks. Each initiates boundedly many, so there are \(O(\delta+1)\) tracks in all.
+
+Draw the arcs \(x\to y\) of good slides. Each vertex can leave the white set and later be selected at most once each. The arcs therefore form disjoint directed paths, with no cycle in a tree. Between \(P\) such paths at most \(P-1\) extra edges are induced if \(P>0\). Flag their endpoints, and arc vertices within distance four of a vertex losing whiteness in any exceptional pair. This flags \(O(\delta+1)\) vertices.
+
+There cannot be three consecutive unflagged arcs \(x\to y\to z\to w\). Immediately \emph{before D} in the first such pair, \(x\) is already mobile, not the lock about to be born. It has just the white neighbour \(y\); \(y\) has just \(z\) white, and \(z\) just \(y,w\) white. The vertex \(w\) has a further white neighbour since it stays blue after the last slide. To check the assertions about \(y,z\), an earlier extra white neighbour would have had to disappear before their outgoing slide. An exceptional pair is excluded by flagging; another slide would give a flagged cross-edge or a chord. A normal cut is too far away: the points in question are within three of the then mobile head, whereas the cut root is at distance at least seven, the selected point one from it, and the radius of white loss two. This also excludes a change in \(x\)'s neighbours by the first cut.
+
+D could therefore have played \(w\) for at least \(24+4+2=30\): \(w,z,y\) go red (the last is isolated), so does \(x\), and the next white vertex pays at least two. This contradicts priority. Removing the flagged vertices leaves runs of at most two arcs, hence also only \(O(\delta+1)\) good pairs. Each move spoils boundedly many targets. Fresh ones at termination lie in bounded-radius balls around the mobile heads, completing the proof.
+\end{proof}
+
+\subsection{Three clean arms: following a weight-six vertex}\label{sec:tree-y}
+Let \(Y^*\) be the initial roots with three clean arms and just one other neighbour. With no other neighbour the whole tree would have ten vertices. We need a different test to rule out a positive density of \(Y^*\).
+
+\paragraph{Prepayment.}
+During the early phase raise a blue of ordinary weight 4 to 6 if it has \(k=1\) and is adjacent to a white \(r\) with \(k(r)\ge3\). There is no initial or tail surcharge. An old blue newly eligible because its \(k\) fell to 1 formerly had \(k=2\) and weight 6: a move elsewhere can take only one private clean arm. If it already had \(k=1\) but lost a high \(q\), it also used to weigh 6. Neither a new white neighbour nor an increase of its neighbour's \(k\) is possible. The old gain bound of two on at most one blue still holds.
+
+Give first priority to a nonpure white root with \(k\ge3\), then use the earlier list. Such a root pays at least \(8+18+2\) or \(8+24\). If a move would create a new prepaid blue \(u\) adjacent to \(r\), the point \(u\) cannot be the clean head of \(r\), since it has its own clean arm, \(r\), and the point being selected as neighbours. Thus a nonpure root was present. On a regular D move the priority rule already counts every extra white neighbour at just two, so prepayment is affordable. A white S move pays eight by itself; a blue S move creating such a vertex either has \(k=0\) and touches a marked block, hence pays \(6+2\), or hits a clean arm as well. All other early estimates are unchanged.
+
+\paragraph{A strict surplus at every all-pure entrance.} When every large block is a pure \(Y\), the following groups earn at least two extra units.
+\begin{enumerate}
+\item If a \(P_3\) has a private blue, collect that block first for at least \(24+4\). All large blocks remain pure and S pays at least 10.
+\item Otherwise take a pure centre for at least 26. If S uses a private blue to shorten a \(P_3\), this blue was just created from a degree-two blue touching the old centre and a \(P_3\). With \(k=0\) it had weight 6 by the mark, with \(k=1\) by prepayment or the original rule, and \(k\ge2\) is impossible. It now weighs 4. Thus D actually paid at least 28. A blue move meeting a \(P_2\), a middle, several pure centres, or an end and another white vertex pays at least 12.
+\item If a blue S move hits just one pure centre and nothing else, it pays at least 10 and leaves three white clean \(P_3\)'s sharing one blue centre. This is an independent board of weight \(9\cdot8+4=76\) and \(d=s=4\). There is at most one internal move per arm and one centre move; S can take the centre at once or after D's first internal move, and playing it leaves one move per untouched arm. Strip off this board at the next D turn by exact additivity, paying 72 and saving four. This is a value comparison, not a pass.
+\item A white S move in a small block pays at least 16. In a pure block, a centre, head or middle pays at least 12. The only cheap white choice is an original leaf. Its arm becomes a white stub at the centre, with a blue neighbour of weight 6 because two clean arms still mark the centre. D now takes that centre for at least \(8+12+8+6=34\). The four moves pay \(26+10+34+8=78\); if the third ends play it has already paid enough.
+\end{enumerate}
+
+Outside these special groups call only a \(28+8\) pair tight; put everything else, including the final incomplete group, into the exceptions. The number of exceptional groups \emph{and their total drop} are \(O(\delta+1)\), since each has bounded length, the surplus is bounded in sum, and stripped boards are charged at their actual value. The number of old-blue losses within them is also \(O(\delta+1)\): the total of positive decreases is bounded by the net drop plus at most two per move of gains. This last argument includes losses far from play, and the weight switch is charged as well. A tight D move is paid solely by newly nonwhite vertices, so it loses no old blue weight. A tight S move is again a slide of equal weight. A pure \(Y\) can first lose white only in a special group or by an S move of drop at least 10; D in another large block cannot touch it. Thus only \(O(\delta+1)\) roots ever become pure.
+
+\begin{lemma}\label{lem:tree-marks}
+Along the sequence with \(\Delta\le12\) and \(\delta=o(n)\) one has \(m=o(n)\).
+\end{lemma}
+\begin{proof}
+Track each initial \(Y^*\) root. If its only outside white neighbour goes first with the arms intact, it has been counted among the pure roots. If, while intact and nonpure, it is hit as a neighbour by another root's D move, it becomes a blue of weight 4 with \(k=3,q=0\), paying at least two more than the guaranteed two for that neighbour. S hitting it via its outside neighbour also pays at least 10, and a first white move inside its arms cannot cost just 8. By the nonpure-root priority these exhaust the alternatives to a direct D move, except for the exceptional groups. Thus all but \(O(\delta+1)\) of the roots are taken directly by tight D moves. Their three heads become private to \(P_2\); the unique white outside neighbour goes from 8 to 6.
+
+Put a token on that new weight-six blue. In a tight pair it either stays or moves by a \(6\)-to-\(6\) slide. New blues are born only once, so tracks cannot merge. A loss, including any at the phase change, is charged to the losses just bounded. A stripped board has a centre of weight 4, not a hidden token. Thus at the first D turn in the tail, all but \(O(\delta+1)\) tokens have distinct weight-six sinks \(z\). If play has ended there are no sinks. Each sink now has \(k=2\) or \(q\ge3\). By Lemmas~\ref{lem:tree-rich} and~\ref{lem:tree-lock}, and because almost every \(Y^*\) root is already red, all but \(o(n)\) sinks had \(q\ge3\) initially, with three original fork directions leading to other members of \(M\).
+
+We verify that the incoming direction is a \emph{fourth} one. If the sink still has \(q\ge3\), choose three surviving fork arms: their heads are white and the predecessor is red. The only remaining regular case has initial and final \(k=2\), with \(q\) falling below three. The vertex \(z\) remained white and marked until receiving the token. Fix an original fork \(z u v w\). A direct source at \(u\) is impossible since \(u\) has two nonclean directions, towards \(z\) and along the two-edge tail \(v,w\). For a slide \(u\to z\), the head \(u\) must first have turned blue without being chosen. Up to that point the first damage to \(v,w\) requires choosing \(u,v\) or \(w\). Choosing \(u\) would turn it red. Neither \(v\) nor \(w\) can be a regular nonpure three-arm root, a three-fork root, a fork head or the head selected by the two-arm rule: the tail has only two edges from \(u\), and \(w\) cannot serve as a root in the reverse direction. The unmarked-block diameter or star rule is excluded by the mark at \(z\); a white S move there is not tight. Hence away from exceptional groups, \(v,w\) stay intact until \(u\) turns blue, then form a \(P_2\) touching only \(u\). No regular large-block D move clears it, and neither clearing it nor choosing \(u\) with this block attached can be a tight S move. This excludes the slide. Each exceptional group can affect only boundedly many of these local configurations, proving the fourth-direction claim outside \(o(n)\) sinks.
+
+If \(m>1\), let \(K\) be the minimal subtree spanning \(M\). The fourth direction leads to a \(Y^*\) source in \(M\); hence a regular sink has degree at least four in \(K\). Every leaf of \(K\) belongs to \(M\) and all but \(o(n)\) leaves belong to \(Y^*\): a regular original vertex with \(q\ge3\) has at least three directions in \(K\). Since a tree with \(l\) leaves has at most \((l-2)/2\) vertices of degree at least four,
+\[
+ |Y^*|\le |\{z:\deg_K z\ge4\}|+o(n)\le |Y^*|/2+o(n).
+\]
+Thus \(|Y^*|=o(n)\), and at most \(l-2=o(n)\) vertices have degree at least three in \(K\). Together with the preceding exceptions this exhausts \(M\). The case \(m\le1\) is immediate.
+\end{proof}
+
+\subsection{Clearing the marks forces the tail counts}\label{sec:tree-counts}
+Start anew. D plays any still legal member of \(M\) until none is legal at a D turn. This takes at most \(2m=o(n)\) moves in all, colouring only \(O(m)\) vertices nonwhite by the degree bound. An illegal vertex can never become legal. Thus each remaining white or blue vertex has \(k\le1,q\le2\); the ordinary early blue weights are 2 and 4 and never rise. Ending here would contradict near equality.
+
+While there is a large block, D takes a move of actual drop at least 30 if available, and otherwise plays the star or diameter rule. At the first tail D turn use optimal play. Again take a longest response. An unanswered last early D move would give length at most \(2n/5+o(n)\): a regular D move retires at least four whites, an S move at least one, and all the moves of drop at least 30 occur in at most \(o(n)\) pairs by surplus. More explicitly, if \(p\) counts full early pairs after clearing and \(E\) their total drop minus \(36p\), then
+\[
+ 0\le E\le18\delta+36m=o(n).
+\]
+Indeed we allowed the first \(2m\) moves to cost 18 each without credit, and the remaining D turn or final move is funded by the baseline. At most \(E/2\) pairs use a drop of at least 30 by D. In every tight pair D makes three red and one blue from white, S slides one blue, so the net blue increase is at most one. Other pairs change boundedly many colours. The tail entrance therefore has
+\[
+ W\le n-5p+o(n),\quad B\le p+o(n),\quad d\ge4n/9-2p-o(n).
+\]
+Let \(B_i\) count private blues at \(P_i\). There are two independent bounds
+\begin{equation}\label{eq:tree-two}
+ d\le W/2,\qquad 14d\le6W+4B-2B_2-B_3 .
+\end{equation}
+For the first, whenever possible D collects a \(P_3\) for three whites, and S retires at least one; when only \(P_2\)'s remain, each move takes at least two. The second is the tail estimate, with no heavy blues left. Substitution in the first gives \(p\le n/9+o(n)\); in the second, \(56n/9-28p\le6n-26p+o(n)\), giving \(p\ge n/9-o(n)\). Substituting back yields
+\begin{equation}\label{eq:tree-tight}
+ p=n/9+o(n),\quad W=4n/9+o(n),\quad B=n/9+o(n),\quad B_2+B_3=o(n).
+\end{equation}
+Consequently \(d\) is within \(o(n)\) of each of \(W/2,(6W+4B)/14,(8W+4B)/18\). Freeze this \emph{same} entrance position. In each tail test below take a longest S response to the specified D policy. A prefix earning linear savings under any one of the three estimates, followed by its usual strategy, would contradict near equality.
+
+\subsection{Four sparse defects at the tail entrance}\label{sec:tree-defects}
+Here \(L,H\) are blues of degree two and three respectively; \(H\) in this local notation is not a graph class. For a block \(P\) put \(t(P)=\#\{L\text{ touching }P\}\). Each of the following configurations occurs only \(o(n)\) times.
+
+\paragraph{1. Anchors.}
+An anchor is a \(P_3\) with at least two blues at one end, middle of original degree two, and opposite end an original leaf. Just before D in the pair in which the first of two such supports became blue, the three vertices and both supports were white, unless the initial clearance affected them. Playing that end then gives \(24+4+4=32\) or more: all three turn red. Thus the first damage is near a pair with D drop at least 30, or near clearance, totalling \(o(n)\) moves. This does not count as anchors the other possibilities where a middle or opposite end has another blue neighbour.
+
+\paragraph{2. A blue retiring at least four whites.}
+Take such a vertex whenever possible. Each pair retires at least five whites and saves at least half a move under the \(W/2\) estimate. A final single D move is safe. Revert to that estimate when no such blue remains. As each move spoils only a bounded number of patterns, there were \(o(n)\) initially. These include degree at least four, \(H\) touching \(P_2\), \(L\) or \(H\) at a \(P_3\) middle, and \(L\) touching two \(P_2\)'s.
+
+\paragraph{3. Missing low-degree support.}
+Use the following priorities at the same time for both estimates in \eqref{eq:tree-two}.
+\begin{enumerate}
+\item Collect a \(P_3\) with a private blue. D pays at least 21 on the 14 scale and retires three whites; S pays at least seven and retires at least one.
+\item Otherwise collect a \(P_3\) with \(t=0\) if there is one. D pays at least 18 and makes no private blue at \(P_3\); S pays at least 12 and retires at least two.
+\item Otherwise play an \(H\) touching the ends of three \(P_3\)'s with no \(L\) at any of these same ends, if possible. This pays \(4+3\cdot4=16\) and retires three. No private blue at \(P_3\) is made: an \(L\) at the far end does not lose its white neighbour. S again pays at least 12 and retires at least two.
+\end{enumerate}
+Stop at a D turn with none of these options and apply the two residual bounds separately. Neither player's minimum just counted includes the extra unit lost when an old blue becomes private to \(P_3\); the only new blues from truncation are private to \(P_2\). Thus near equality for 14 forces \(o(n)\) private \(P_3\) supports to be created. With the initial private blues this bounds the number of first-priority moves. The other two priorities occur \(o(n)\) times by \(W/2\), again allowing a final lone D. Fixed-radius damage now gives the assertion for both a \(P_3\) with \(t=0\) and an \(H\) of the third kind.
+
+\paragraph{4. Opposite high-degree neighbours.}
+Consider a \(P_3\) with \(H_1,H_2\) at opposite ends. Ignore the \(o(n)\) occurrences near earlier defects or entrance private blues. In a fresh tail test choose undisturbed occurrences, protecting, say, an original radius-30 neighbourhood of the middle of each. Play \(H_1\), retiring three. If S retires at least two, there is a saving. If just one, S must shorten a \(P_3\) using a private blue. Now \(H_2\) sees a new \(P_2\) and, unless harmed, retires at least four next. A new nearby private blue could only come from an \(L\) on an end just hit by \(H_1\); for its other block to affect \(H_2\) would give a second path from \(H_1\) to \(H_2\) in the original incidence forest. The same acyclicity protects the two other neighbours of \(H_2\) on the first move. A distant private blue cannot interfere. Thus at least one extra white is retired in at most two pairs, including early termination by D. Every previous move disqualifies only boundedly many future choices; the test would therefore save linearly if the pattern had positive density.
+
+Call a board exceptional if it contains a listed defect or a private blue. The number of exceptional boards is \(o(n)\); their \emph{total size} is not yet controlled. On a regular board a \(P_2\) touches only \(L\)'s, none shared with another \(P_2\). Each \(P_3\) has only end contacts and \(t\ge1\). Every \(H\) touches some \(P_3\) on the same end as an \(L\). Its far end is not bare by the anchor exclusion, and has no \(H\) by the last exclusion. It therefore carries an \(L\); in particular every regular \(H\) touches a special \(P_3\), meaning \(t\ge2\).
+
+\subsection{A balance identity: small exceptional mass}\label{sec:tree-balance}
+On one board use \(W,B\) locally, and let \(p_1,b,h,g_j\) count private blues, \(L\)'s, \(H\)'s and degree-\(j\) blues for \(j\ge4\). Let \(x\) count \(P_2\)'s and \(c\) count all blocks. The edge count of the incidence tree gives
+\[
+ c=1+b+2h+\sum_{j\ge4}(j-1)g_j,\qquad W=3c-x .
+\]
+Define
+\[
+ U=W-4B,\quad e=\sum_{P_3}(t-1)+\sum_{P_2}t=2b-(c-x).
+\]
+Substitution gives two useful identities:
+\begin{equation}\label{eq:tree-balance}
+\begin{aligned}
+ U+e&=2-4p_1+2\sum_{j\ge4}(j-3)g_j,\\
+ b&=3-U+2h-x-4p_1+\sum_{j\ge4}(3j-7)g_j.
+\end{aligned}
+\end{equation}
+The only negative summands of \(e\) are \(-1\)'s for unsupported \(P_3\)'s, in all \(o(n)\). Thus the positive parts of \(U\) over exceptional boards sum to \(o(n)\), without discarding any large board.
+
+On a regular board, \(e\ge0\) and \(U\le2\). If \(U=2\), then \(e=0\), there is no \(P_2\), every \(P_3\) has exactly one \(L\), and there can be no \(H\) since it would need a special \(P_3\). Thus just one \(L\) joins two clean arms, contrary to \(k\le1\). In a regular board an initial S move retires at least two whites. Then D uses \(W/2\), so
+\[
+ s\le\lfloor W/2\rfloor,\qquad (8W+4B)/18=W/2-U/18 .
+\]
+At \(U=1\), \(W\) is odd and the saving against the 18 scale is at least \(4/9\). At \(U<0\) it is at least \(|U|/18\). Pool all exceptional boards together. Their S value exceeds their 18 budget by at most one, by the D estimate and the starter inequality. The tail estimate applies on this pool: blocks and blue incidences are unchanged, and all original white degrees remain visible. The total D value is at most the sum of the S values of these pools. By near equality the regular savings are \(o(n)\). Since the global sum of \(U\) is \(o(n)\) by \eqref{eq:tree-tight}, the small positive part on exceptional boards forces their negative part to be small too. Hence \(\sum |U|=o(n)\), and exceptional or unbalanced boards number \(o(n)\).
+
+Restrict attention to these boards. By \eqref{eq:tree-balance} the positive summands of \(e\) also total \(o(n)\). Except near the \(o(n)\) local defects, every \(H\) still has a special \(P_3\) witness. Each witness has boundedly many neighbours, so \(h\) summed here is \(o(n)\). The second identity now gives \(\sum b=o(n)\), since the constant 3 is paid only once per board. Hence the total \(W+B\) on these boards is \(o(n)\). A remaining regular balanced board has \(U=0,e=2\), thus at most two special \(P_3\)'s. This bounds \(h\), then \(b\), then the entire board order by an absolute constant.
+
+\subsection{Strict savings on the balanced boards}\label{sec:tree-balanced-cases}
+Write \(A\) for an ordinary \(P_3\) (\(t=1\)), \(X\) for \(P_2\), and use \(P,Q,R\) for general blocks. In this argument a private support means one at a \(P_3\); counts of retirements refer to whites. To attain \(W/2\) with S starting, the first move must retire just two. It must therefore be an \(L\) shortening two \(P_3\)'s or a white vertex clearing an \(X\). Thereafter, after each D move retiring three, S must retire just one via a private support. If D retires four, or retires three and ends the game, there is a strict saving. As soon as a saving is achieved, resume the \(W/2\) estimate. Another untouched regular board in the pool supplies no one-white reply.
+
+\paragraph{S shortens two paths using \(L\).}
+An \(H\) at either far end can now retire four by playing into a new \(P_2\). Exclude this case. A shortened ordinary block must then have been a clean leaf block with only this \(L\): a further same-end \(H\) would make an anchor. Both cannot be clean leaves. Choose a shortened special block \(P\); its far end has another \(L\), else it would be bare and give an anchor. The block \(P\) is now a \(P_2\).
+\begin{enumerate}
+\item If the first move created a private support, name the block responsible \(P\). An extra \(L\) at the hit end and a far-end \(L\) force \(t(P)=3\), exhausting \(e=2\). Exactly one private support was created; its partner is an \(A\). Clear this \(A\). No new private support is possible, since any old \(H\) on it that had just fallen to degree two would close a cycle in the incidence forest. S must retire at least two.
+\item If none was created and \(t(P)=3\), clear the other block of any far-end \(L\). This block is an \(A\); the chosen \(L\) is left only at a \(P_2\), and the same cycle argument excludes another new private support.
+\item Otherwise \(t(P)=2\). Play the other \(L\) joining \(P\) to \(R\). If \(R\) is a \(P_2\), four retire; if a \(P_3\), three retire. Without a new private support we are done. Such a support requires another \(L\) at the hit end of \(R\), so \(t(R)=2\), exhausting \(e\). Its far end is not bare by absence of anchors, and must carry an \(H\). The unique cheap S reply shortens a partner unable to affect this \(H\), again by acyclicity. D then takes that \(H\) for at least four.
+\end{enumerate}
+
+\paragraph{S clears \(X\), and there is an \(H\).}
+Since every \(H\) needs a special block, \(e=2\) forces a unique \(L\) at \(X\), and a single special block \(Q\) with \(t(Q)=2\), touched by every \(H\). Clear the block \(R\) joined to \(X\) by its \(L\). If \(R\ne Q\), it is ordinary and no private support appears. Otherwise the only other low support of \(Q\) leads to an ordinary block, which S must shorten. No private support remains.
+
+Choose any original \(H\). Its two other branches are ordinary blocks each joined via an \(L\) to a clean ordinary leaf: any further \(H\) would give another route back to \(Q\). The inner blocks have their two contacts at opposite ends by absence of anchors. These four \(P_3\)'s and three now degree-two blues form an independent chain. Clear an outer leaf. S must use the sole new private support to shorten its inner block. D then plays the central former \(H\), taking the resulting \(P_2\) and shortening the other inner block for three, without creating a private support because the two contacts are opposite. S must now retire at least two.
+
+\paragraph{No \(H\).}
+Compress the blocks, viewing each \(L\) as an edge. This gives a tree with \(b\) edges and \(x=3-b\) by \eqref{eq:tree-balance}. Here \(b\ge1\) since a small block has a blue neighbour. The case \(b=1\) would join two \(P_2\)'s, and \(b=3\) has only \(P_3\)'s, already handled. At \(b=2\) the layouts are \(P_3-X-P_3\) and \(X-P_3-P_3\), with opposite contacts at the middle block of the latter. Pair boards of the same layout, leaving at most one of each. If S plays an \(L\), the first argument applies. If S clears \(X\), clear an adjacent \(P_3\); S must use the private support to shorten the last \(P_3\). Only a \(P_2\) remains on this board. D turns to its mate: with \(X\) central clear an outside \(P_3\); with \(X\) terminal take the \(L\) touching \(X\). Both moves retire three and create no private support. Again S must retire at least two.
+
+This exhausts every regular balanced board or two-board pool, apart from at most two singletons of bounded size. Their S values save at least one against \(W/2\), since \(U=0\) gives even \(W\). By the pool inequality and near equality for the 18 scale, only \(o(n)\) such pools can exist. They have bounded order, and all other boards together have size \(o(n)\). This would give \(B=o(n)\), contradicting \eqref{eq:tree-tight}. We have proved a uniform asymptotic gap when \(\Delta\le12\).
+
+\subsection{Removing the degree bound}\label{sec:tree-lift}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:tree-gap}]
+If the limsup for D at maximum degree at most 12 were \(4/9\), choosing maximizing trees on a subsequence would give exactly the sequence just excluded. Choose \(\alpha>0\) smaller than the gap and than \(4/9\). By the starter inequality, increasing one absolute constant \(C_0\ge0\) for finitely many small orders including one and two gives
+\[
+ S(F)\le(4/9-\alpha)|F|+C_0\qquad(\Delta(F)\le12,\ F\text{ a tree}).
+\]
+
+Now let \(T\) be arbitrary and \(\delta=4n/9-D(T)\ge0\). Set \(J=\{v:d_v=\deg_T v\ge13\}\). Weight \(T[J]\) by \(d_v-12\), and take a heavier colour class \(Q\) in a bipartition. D plays still legal vertices of \(Q\) until the next D turn with none, or termination. The prefix length is \(\ell\le2|Q|\), and \(U=N[Q]\) is entirely nonwhite. Each of the \(\ell\) distinct chosen points is permanently red, so the residual potential is at most \(8n-2|U|-6\ell\). Every edge incident to \(Q\) lies in the forest on \(U\), and these edges are distinct since \(Q\) is independent. Applying the 18 estimate at this D turn gives
+\[
+ 18\delta\ge2|U|-12\ell\ge2\sum_{v\in Q}(d_v-12)
+       \ge\sum_{v\in J}(d_v-12).
+\]
+As \(d_v\le13(d_v-12)\) on \(J\), we have \(\sum_{v\in J}d_v\le234\delta\).
+
+In a fresh strategy clear all legal \(J\) vertices for at most \(2|J|\) moves. A vertex of \(J\) is now neither white nor adjacent to white, so deleting \(J\) preserves every live edge and every subsequent action on them. By continuation we may bound the residual length by starting the forest \(T-J\) all white, then by the sum of the S values of its at most \(1+\sum_J d_v\) components. Consequently
+\[
+ \begin{aligned}
+ D(T)&\le2|J|+(4/9-\alpha)n+C_0(1+\textstyle\sum_J d_v),\\
+ [1+234(C_0+2)]\delta&\ge\alpha n-C_0.
+ \end{aligned}
+\]
+Take \(\varepsilon=\alpha/[1+234(C_0+2)]\), then enlarge the additive constant by one for S. The order of choices matters: both \(\alpha\) and \(C_0\) were fixed \emph{before} the arbitrary tree. No limit-existence assumption, computation or graphical template restriction enters this argument.
+\end{proof}
+
+
+\subsection{The earlier reduction to degree ten}\label{sec:degree-ten}
+
+The following reduction explains the role of a former cutoff. It does not by itself produce a gap. The final proof above uses degree twelve instead, so it does not need the stars of degrees eleven and twelve treated here.
+
+\begin{proposition}
+If the D-start normalized upper limit for trees of maximum degree at most ten is less than \(4/9\), then so is the unrestricted tree upper limit, and conversely.
+\end{proposition}
+\begin{proof}
+The reverse direction is inclusion. As before put \(\delta=4n/9-D(T)\). For a control set \(Q\) of size \(t\), D first chooses white legal vertices of \(Q\), then any legal vertices of \(Q\) until none are legal at a D turn, or until the game ends. Let \(h\le2t\) be the length of the prefix. Use an optimal S response to this strategy, so that the resulting total with an optimal continuation by D is at least \(D(T)\). All of \(U=N[Q]\) is now nonwhite. Let \(X,Y\) count chosen and unchosen nonwhite vertices outside \(U\), respectively, and \(Z\) the unchosen red vertices inside. The potential deficit from \(8n\) is at least \(2|U|+6h+2(X+Y)+6Z\), since all chosen vertices are red. The 18 estimate gives
+\begin{equation}\label{eq:degree-ten-prefix}
+ 18\delta\ge2|U|-12h+2(X+Y)+6Z .
+\end{equation}
+
+For vertices of degree at least 13, the heavier-colour argument already gave total degree at most \(234\delta\). Discard degree-twelve vertices adjacent to them, then greedily choose degree-twelve centres at distances at least three. A ball of radius two around an eligible centre has at most \(1+12+12\cdot11=145\) vertices. The closed stars in this packing are disjoint, so \(|U|=13t\) and \eqref{eq:degree-ten-prefix} gives \(t\le9\delta\). Thus only \(O(\delta)\) degree-twelve vertices occur, counting the discarded ones too.
+
+Discard degree-eleven vertices within distance two of a vertex of degree at least 13. This costs \(O(\delta)\) vertices, by the total degree bound and the bound twelve on intermediate degrees outside that set. Greedily pack the remaining centres at distances at least four. A ball of radius three now contains at most \(1+11+11^2+11^3=1464\) vertices. The closed stars are disjoint with no edges between them, and \(|U|=12t\). Consequently
+\[
+ X+Y\le9\delta,\qquad 2t-h\le3\delta/2,\qquad
+ k:=t-\lceil h/2\rceil\le3\delta/4 .
+\]
+Here \(k\) counts centres not played by D in the prefix. S can play outside \(U\) at most \(X\) times and at a centre at most \(k\) times. Every S play at a nonleaf in \(U\) other than a centre covers some original neighbour outside \(U\); an outside vertex so reached has degree at most twelve. Such plays number at most \(12(X+Y)\). Therefore at least \(t-O(\delta+1)\) S plays are at original leaves of the packed stars.
+
+At most one such leaf can be played per star, since its centre is then covered. Moreover none can be played at a star whose centre D chose while white. During D's white-priority part, a chosen centre cannot cover another centre and each S move directly covers at most one. A centre that loses whiteness without direct coverage becomes isolated, hence is among the \(k\) not chosen by D. Thus if D selects \(w\) white centres, by the end of that part \(t\le2w+k\). This leaves at most \((t+k)/2\) stars for S's leaf moves. Comparing the bounds gives \(t=O(\delta+1)\), as required.
+
+It follows that the vertices of degree at least eleven have total degree \(O(\delta+1)\). On any hypothetical near-tight sequence, \(\delta=o(n)\), clearing those vertices by the prefix costs \(o(n)\) moves. Removing them leaves at most \(1+o(n)\) components of maximum degree ten, with every remaining active action preserved. The assumed bounded-degree gap with one uniform additive constant per component now contradicts near-tightness by the same continuation and pooling argument as above.
+
+Equivalently, the earlier single-tree encoding retains the white--blue incidence forest and adds a fresh leaf to each blue vertex. There are \(o(n)\) nonwhite vertices by \eqref{eq:degree-ten-prefix}. A blue vertex already had a chosen neighbour and so has room for this leaf. Join one such leaf per component along a path. Components have a blue vertex whenever the nonempty prefix has separated them from chosen vertices; if there was no prefix the original degree bound already suffices. The new leaves have degree at most three. Precovering these leaves and all blue vertices reproduces the old remaining targets and moves, with the leaves inert. Continuation in a single tree of order at most \(n+o(n)\) gives the same contradiction. This alternative is not an extra hypothesis in Theorem~\ref{thm:tree-gap}.
+\end{proof}
+

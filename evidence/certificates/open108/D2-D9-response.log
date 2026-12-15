@@ -1,0 +1,9 @@
+D9 S16 D2 DIRECT F(S,44)=NO rkey=7b:ffffffffffffffff:ffffffbbb2211088 expandedF=71680 expandedTax=32314 split=51989 tiny_boards=209
+wall_s=0.106 peak_rss_KiB=8576
+D9 S16 D56 DIRECT F(S,44)=NO rkey=7b:fffffffff22111fe:ffffffbbb7fbfc88 expandedF=12711 expandedTax=4217 split=8726 tiny_boards=108
+wall_s=0.030 peak_rss_KiB=8576
+D2 S26 D9 DIRECT F(S,44)=UNKNOWN rkey=79:ffffffffffffffff:feff7f9127f91088 expandedF=84770 expandedTax=35230 split=60058 tiny_boards=231
+first_limit_state T 18:fff0707ff00001c0:0 0 25 root_opening=2
+wall_s=0.166 peak_rss_KiB=8576
+D2 S26 D56 DIRECT F(S,44)=NO rkey=59:ffffffbbb7fbfc88:feff7f9127fbfc88 expandedF=1672 expandedTax=545 split=1131 tiny_boards=34
+wall_s=0.006 peak_rss_KiB=8576

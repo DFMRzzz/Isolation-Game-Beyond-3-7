@@ -1,0 +1,81 @@
+\section{Port certificates and the separate precovered model}\label{app:ports}
+
+\subsection{Reconstructing the 30-vertex calculation}
+
+Lemma~\ref{lem:gate-kernel} checks a collection of inequalities for a response scheme, not a claim that the local maximizing player has exactly the indicated value. Every new flag or role in a multi-board game has already been assigned by the tree orientation before play. Thus the finite input consists only of \((E,F,G,T)\) on the following labelled board, with a fixed strong or weak interpretation of \(T\).
+
+Number vertices from zero and append edges in this order:
+\begin{enumerate}
+\item First append \(0\,15\). For \(r=0,15\) in order and \(c=r+1,r+8\) in order, append \(rc\), then append \(cp,p(p+1),(p+1)(p+2)\) for \(p=c+1,c+4\) in order. There are \(1+4\cdot7=29\) bits.
+\item In port order \(2,5,9,12,17,20,24,27\), an arm uses three consecutive bits starting at position \(2,5,9,12,16,19,23,26\), respectively. Every flagged arm must retain its third bit. The local mask of \(v\) is the union of the incident-edge masks at every vertex in \(N[v]\). Proxy \(30+i\), for \(0\le i<8\), instead uses just the incident mask of \(p_i\).
+\item Enumerate every original \(v\), including covered ones, and the eight proxies for S. Reject empty hits; suppress proxies for \(G\) and suppress the ordinary \(b,\ell\) transitions for a flag. The latter are accounted for by \(A_i,L_i^\ell\) as specified in \eqref{eq:gate-V}. For a real \(p\) or proxy clear its flag and roles. For each current flag also form \(Q_i,P_i,A_i\) and, when appropriate, \(L_i^\ell\). Neither the root edge nor a root--centre edge belongs to any arm.
+\item Use an arm key of three edge bits and two role bits (absent, ordinary, \(G\), \(T\)). A centre key has two sorted arm keys and one root--centre edge bit. A half has two sorted centre keys. Two sorted halves plus the root edge give \(2(2(2\cdot5+1))+1=45\) bits. Ties in sorting are harmless because the full board symmetry interchanges the tied subtrees. Keep the two memo tables for \(R,V\) separate. In the second implementation the large keys are formed by integer multiplication, not 32-bit shifts.
+\end{enumerate}
+
+At full flags the two-colour patterns give three unordered arm pairs, six unordered half patterns and \(6\cdot7/2=21\) unrooted patterns about the central edge. With \(T\) fixed there are \(2\cdot3\cdot6=36\) choices, from the opposite arm at that centre, the other centre on the same side, and the other half. Exchanging the colour of the opposite arm toggles parity, leaving 18 weak patterns. Only graph symmetries, not heuristic move rankings, are needed.
+
+Run the following from the package root. Each program generates its own successors; the second forms closed-neighbourhood sets first and tests incidence by scanning the labelled edges. The second program has a separate weak recursion and checks the initial bound, orbit counts and final nonempty state counts. The weak rows use a fresh cache, whereas the middle row includes the first.
+\begin{verbatim}
+node --max-old-space-size=2400 proofs/z30.js
+node --max-old-space-size=2400 proofs/z30-audit.js
+\end{verbatim}
+\[
+\begin{array}{l|rrr}
+ \text{roles} & \text{roots} &R&V\\ \hline
+ T=\varnothing &21&301491&301701\\
+ T\ \text{strong, cumulative}&36&700956&701544\\
+ T\ \text{weak, fresh}&18&686753&687517
+\end{array}
+\]
+The state keys stay below \(2^{45}\); the largest computed nonempty \(V\) is 26 and the smallest \(R\) is \(-1\). Thus the use of exact representable integers in this range does not approximate any comparison. This test certifies the finite lemma, not the global reply argument in Section~\ref{sec:gate-upper}.
+
+\subsection{A different ceiling when roots and gates start covered}\label{app:premarked}
+
+Root-to-shallow edges are not shallow-to-shallow edges. We record the earlier comparison theorem separately because the covered-root assumption is doing real work here. In this subsection \(d\) counts only edges from a root to a shallow point.
+
+\begin{proposition}\label{prop:premarked}
+Use \(m\) copies of \(H\) and \(g\) extra vertices called gates. Add only edges between roots or gates, \(I\) gate--shallow edges and \(d\) edges from a root to a shallow point of another copy. Require a subcubic tree. Precover every root and gate, without deleting any moves. At \(n=15m+g\) the two comparison lengths satisfy
+\[
+ D_{\rm pre}\le\floor{(26n+13)/61},\qquad
+ S_{\rm pre}\le\floor{(26n+43)/61}.
+\]
+At the three-port orders of Section~\ref{sec:gate-lower} both are attained. This is not an upper bound for arbitrary all-white root-to-shallow constructions.
+\end{proposition}
+
+\begin{proof}
+\emph{Reserving targets.} Set \(h_0=3g-I\). There are \(m+g-1-I-d\) edges between roots or gates. The available degree at roots and gates gives
+\[
+ 2(m+g-1-I-d)+I+d\le m+3g,\qquad m\le4g+d-h_0+2 .
+\]
+As in the hand lower bound, join two gates sharing a centre to obtain an auxiliary forest. Call a centre mixed if it receives a gate at one arm and a root at the other; let there be \(b\) mixed centres. In every gate component containing a mixed centre, reserve a distinct buffer centre for each gate as follows. Choose a centre incident to just one gate, preferring a nonmixed one, as buffer for that gate. Root the component there. Assign each other gate the shared centre on its first edge toward the root. At most one mixed centre per component is lost this way. When this happens, all boundary centres of this component are mixed. In a component of \(k\) gates with \(I'\) gate--shallow edges and \(h'=3k-I'\), the boundary count is \(t=I'-2(k-1)=k+2-h'\). Thus \(2\le t+h'\). Summing over components that lose a mixed centre bounds the loss by \((b+h_0)/2\).
+
+At least \((d-b)/2+b-(b+h_0)/2=(d-h_0)/2\) centres receiving a root edge remain outside the buffers. Retain one root edge at each. Contract each \(H\), drop the edges between roots or gates, and colour the resulting forest so that a gate--shallow edge has equal colours and a root--shallow edge opposite colours. A global reversal makes at least \(M\ge(d-h_0)_+/4\) retained edges point from red to blue, where \(y_+=\max(y,0)\). Select those \(M\) source roots. Designate as special the blue gates in components containing mixed centres. Each selected root and special gate now has a distinct blue target centre with a designated \(e_2\) at its incidence. No nonspecial gate touches a designated centre: a gate touching a mixed target or a reserved centre belongs to the corresponding component and has its colour.
+
+\emph{D's strategy.} D plays only shallow points \(p\) on arms with live \(e_3\). A centre is saved if it has not been selected and can never be selected again. Let \(L\) count these savings. Keep at most one pending centre \(P\): D has played one of its shallow points, the centre is unselected and the other middle edge is alive. Use the account
+\[
+                        B=2L+[P\text{ present}].
+\]
+After each D move an arm with dead \(e_3\) has dead \(e_1,e_2\) and cannot re-enter through the other arm's \(e_1\). Moreover a live \(e_1\) implies a live \(e_2\), and a live \(e_2\) implies a live \(e_3\). For the first implication, if \(p\) is white and \(b\) covered then \(e_3\) is dead too, which the first assertion excludes. For the second, none of the plays covering \(\ell\) can leave \(b\) white. Here are the replies ensuring the first assertion.
+\begin{enumerate}
+\item If S enters an arm of a previously unsaved, unselected centre, take the other shallow point whenever its \(e_3\) is live, even if its middle edge has been killed by a gate. This saves the centre and removes any \(e_1\) left by S playing the leaf. If that other far edge is dead, both \(e_1\)'s were already dead and the centre is now saved automatically. Playing an arm of a previously selected or saved centre requires no reply. Thus every arm move can be charged to a distinct live far edge, at most \(4m\) in all.
+\item If a root or gate kills an external live \(e_2\), save one affected centre. A special gate whose designated edge was live must use that target. Take the other shallow point if the other \(e_2\) is alive; otherwise the saving is automatic. The invariants above show that a root or gate acting on an external live \(e_1\) also kills the corresponding \(e_2\). A gate with no such external target is illegal because roots and gates started covered.
+\item If these events complete a pending centre, \(B\) rises by one on conversion of \(P\) to a saving, and D is free. If S selects \(P\) itself, \(B\) drops by one and D is also free. A root play killing no external middle edge leaves D free. A free D turn, including the opening, first completes \(P\) if one exists. Otherwise, while a root can still play via its own live \(e_1\), choose a shallow point on such an arm, preferring red copies. This yields a saved centre or a new \(P\), increasing \(B\) by at least one. Once no such root exists, finish using shallow points on remaining far edges.
+\end{enumerate}
+
+\emph{Charging while a red root has an internal witness.} Keep \(K\), the number of dead designated middle edges. All voluntary preparations are red. A special gate and the forced reply together newly kill at most one designated edge. If its own designated edge is live this follows from the target priority. Otherwise the gate cannot hit another designated \emph{edge}, since a shallow point has just one external neighbour; the reply can affect at most one. A root with a direct edge affects a single external centre. A nonspecial gate affects no designated centre.
+
+For each S move and the prescribed response, charge one against \(B\) per root or special gate, two per other gate, and one per increase in \(K\). A root or gate killing an external middle edge supplies two units by a saving, or by conversion of \(P\) and a free move. A root without an external kill needs just the one free-move unit. If S directly selects a blue designated centre, the free move pays for any increase in \(K\); if S enters its arm, the compulsory saving suffices. Selecting the pending red centre costs a unit but the free move restores it without touching \(K\). Other plays do not demand more. Freeze \(K\) before the first free move after red witnesses disappear, but include a required reply in this phase if it is forced. Each previously played selected root and special gate has its own designated edge dead by this cut, so each has in fact been charged two units.
+
+\emph{Final accounting.} Carry \(P\) over. From this point an unplayed selected root can only act on an external middle edge, so charge it two, all gates two and other roots one. The same replies pay these charges until no root has an internal witness. Afterwards each future root or gate play must kill an external middle edge and can be paired with a new saving. At the transition at most one unit is missing: if D is free and \(P\) exists, complete it before switching; if a free preparation is no longer possible, there is no pending unit to lose as well. If a reply was forced no free-move credit was needed, and one pending unit at most can be discarded. The two losses are also mutually exclusive on a terminal S move, since a pending centre would retain a live middle edge. A D opening supplies one extra unit.
+
+Write \(R_0,G_0,J_0\) for the numbers of played roots, gates and selected roots, and \(\xi=1\) for S starting, 0 otherwise. We have \(2L\ge R_0+2G_0+J_0-\xi\). At most \(2m-L\) centres are played, and \(R_0-J_0\le m-M\). Thus the length \(l\) satisfies
+\[
+\begin{aligned}
+ l&\le 6m+R_0+G_0-L\le13m/2-M/2+\xi/2,\\
+ 61l-26n&\le\tfrac{13}2(m-4g)-\tfrac{61}8(d-h_0)_++\tfrac{61}2\xi
+ \le13+\tfrac{61}2\xi .
+\end{aligned}
+\]
+The left side is integral, giving 13 or 43. Substitution of \(m=4h+2,\ g=h,\ d=h_0=0\) gives the two equalities by the precovered lower strategy.
+\end{proof}
+

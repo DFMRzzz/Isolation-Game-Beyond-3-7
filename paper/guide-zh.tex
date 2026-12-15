@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+  \setmainfont[Path=/usr/share/fonts/opentype/noto/,UprightFeatures={FontIndex=2},BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]{NotoSerifCJK-Regular.ttc}%
+}{\setmainfont{Noto Serif CJK SC}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .12em
+\linespread{1.08}
+\pagestyle{empty}
+\hypersetup{pdftitle={超越 3/7 界的隔离博弈：中文导读}}
+\begin{document}
+\begin{center}
+{\LARGE 超越 \(3/7\) 界的隔离博弈}\\[6pt]
+{\large 一页中文导读}
+\end{center}
+
+\paragraph{先玩一手。}
+五盏灯排一行。按 4，3、4、5 都灭；还剩 1 和 2 相邻。下一手可以按已经灭掉的 3，把 2 灭掉。1 可以继续亮，游戏也已经结束。两位玩家一位求尽快拆完所有相邻亮灯对，另一位尽量拖长。研究的是双方都走最好时，最坏的棋盘能拖多少手。
+
+\paragraph{不是只找到一棵反例树。}
+原猜想认为两种先手都不会超过点数的 \(3/7\) 向上取整。长稿把小树模块接在骨架上；模块大小可调，配合余数把阶数补齐。从成品出发，找到离最近叶恰好五步的点，就能读回拼接骨架。由此每个 \(n\ge293\) 都有指数多个真正不同的反例树。第 2 节给完整证明和三种阶数例子。
+
+\paragraph{为什么两块不能只看单盘成绩？}
+四点路径、五点路径单玩都是 \(D=1,S=2\)，加上同一块四点路径后却分别得到 \((3,3)\)、\((3,4)\)。后者可以让 S 借一个已灭灯的开关多拖一步。第 4 节用比较局讲清什么时候能先给每块定价，再加总取整；真实连边还得另证端口不会把小局耦合起来。
+
+\paragraph{这一轮证到了哪里？}
+一般树渐近上界和 \(4/9\) 之间确有一个统一正间隙，尚未算出它多大（第 6 节）。最小度至少二的图有连通见证保住 \(87/200\)，比旧值 \(10/23\) 多 \(1/4600\)（第 8 节）。这条有两份互审手证，程序可用来验算，不是证明前提。最大度三的树下界仍是 \(26/61\)，到目标 \(3/7\) 还差 \(1/427\)（第 7 节）。第 7 节同时统计特定构造的非同构树数：以每增加 61 个点计，数量的渐近增长底数至少为 \(11.001\)；这是数量，不是局长比率。
+
+\paragraph{怎么看验证范围？}
+正文先讲推导，附录保留较长分支和第二手证。54 点树模块的计算机证书在第 5 节，候选包随附边表、验算器和负控。没有找到证明、尚未复跑以及只对特定构造成立的结果均另标，不因接近目标就算过线。本稿含 AI 辅助，经团队内部复核，不代表已获外部同行评审。
+\end{document}

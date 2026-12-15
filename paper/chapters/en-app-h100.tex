@@ -1,0 +1,102 @@
+\section{The 100-vertex board: a second hand proof and computational controls}\label{app:h100}
+
+\subsection{A lower-shadow certificate without folding}
+
+This proof replaces the interleaved quarter-grid strategy of Section~\ref{sec:h100-direct} by inequalities for one fixed board. It uses only the lower shadow of Section~\ref{sec:prices}, not equality of the shadows. The graph, the port reduction and the identifications of pieces are shared with the direct strategy. No value in the computational check below is used here.
+
+Write \(x\) for the lower price, and \(x_i\) for the price after a legal real play \(i\), excluding its cost. Two useful tests are
+\[
+  x>x_i,\qquad
+  \left.
+  \begin{array}{l}
+    \max_i x_i\ge q-1/d,\\
+    \min_i x_i>q-2
+  \end{array}
+  \right\}\ \Longrightarrow\ x\ge q ,
+\]
+where \(d\) is the reduced denominator of the dyadic number \(q\). Indeed, if the largest child is below \(q\), then \(q\) lies in the open pricing interval; every smaller dyadic of denominator at most \(d\) is excluded by the left endpoint. The first test handles the other case.
+
+In verifying a lower bound for \emph{all} children, it suffices on each private triangle \(uvw\) to check the entrance \(u\), denoted \(A\): its closed neighbourhood contains the other two. Their remaining target sets contain the one after \(A\), so monotonicity applies. Playing the centre itself, denoted \(F\) for an outer centre, leaves one disjoint unit \(vw\) per arm. Even \(u\) then has no influence on any other active edge. A covered vertex is never silently removed from the move set.
+
+\paragraph{The two smallest pieces.}
+A covered centre with \(s=0,1,2\) intact arms and no other active influence has lower price \(H_s\ge3s/2\). The one-arm children have prices 1 and 0 after the centre and entrance, respectively. For two arms the corresponding lower bounds are 2 and \(3/2\). The tests give the claim, including the empty case.
+
+Let \(R_f\) denote the lower price at a covered host \(c\) adjacent to \(f\) white double centres with no further active influence. Here and below a white centre has its two arms intact. With \(R_0=0\), the three types of children have the following lower bounds:
+\[
+ V(c):3f,\qquad F:2+R_{f-1},\qquad A:3/2+R_{f-1}.
+\]
+Indeed \(V(c)\) splits off covered centres. Either other play detaches one centre but keeps the joint action of \(c\) on all the others. Iterating the tests gives
+\[
+\begin{array}{c|cccc}
+f&1&2&3&4\\ \hline
+\min_i x_i\ \ge&3/2&19/4&8&11\\
+R_f\ \ge&13/4&13/2&19/2&25/2
+\end{array}
+\]
+
+\paragraph{A live host with a probe.}
+Let \(L_{f,g}\) consist of a white host \(c\), \(f\) white double centres, \(g\) covered centres with one arm each, and a covered vertex \(b\) that can mark just \(c\). These are the only interactions. We use the same symbol for its lower price. The relevant child lower bounds are
+\[
+\begin{array}{ll}
+ V(b): R_f+3g/2,& V(c):3f+3g/2,\\
+ F_{\rm w}:2+R_{f-1}+3g/2,& A_{\rm w}:L_{f-1,g+1},\\
+ F_{\rm m}:1+R_f+3(g-1)/2,& A_{\rm m}:L_{f,g-1}.
+\end{array}
+\]
+Subscripts \({\rm w},{\rm m}\) indicate white and marked centres, and the last line requires \(g>0\). An exhausted centre remains a second copy of the probe \(b\), with no new effect. For \(f\ge2\), after \(A_{\rm w}\) the probe still has a target at \(c\), so
+\[
+ L_{f-1,g+1}>R_{f-1}+3(g+1)/2 .
+\]
+For \(L_{3,0}\), the probe gives at least \(9.5\), and every child exceeds 8, including \(A_{\rm w}\) by the strict inequality just proved. Thus \(L_{3,0}\ge10\). In \(L_{3,1}\) the probe gives at least 11, \(A_{\rm w}\) gives more than \(6.5+3=9.5\), and \(A_{\rm m}\) gives at least 10. All children exceed \(9.5\), so \(L_{3,1}\ge11.5\). Finally in \(L_{4,0}\) the probe gives at least \(12.5\) and the entrance gives at least \(11.5\). All children exceed 11, proving \(L_{4,0}\ge13\).
+
+\paragraph{One branch marked at its first vertex.}
+Use \(M\) for the path \(a b c\) with \(a\) covered and four white double centres at \(c\). Playing \(a,b,c\) gives, respectively, at least \(L_{4,0}\ge13\), \(R_4\ge12.5\) and \(4H_2\ge12\). An outer \(F\) covers \(c\), leaving \(b\) with no incident active edge and giving at least \(2+R_3\ge11.5\). After \(A\), edge \(bc\) is still active and \(a\) can be played, giving \(L_{3,1}\); the child after \(A\) is therefore strictly above \(11.5\). Thus all children exceed \(11.25\), and the test with \(q=13.25,d=4\) gives \(M\ge13.25\).
+
+\paragraph{The full induction.}
+Let \(Y(s,j)\) have the covered common centre \(Z\), its \(s\) remaining arms and \(j\) intact white branches, \(0\le s\le2,\ 0\le j\le3\). Each branch has the form \(abc\) with four white double centres at \(c\), and \(a\) is joined to \(Z\). The move \(V(Z)\) still acts jointly. We show by induction on \(s+j\) that
+\[
+ Y(s,j)\ge P(s,j):=\tfrac32s+\tfrac{27}{2}j .
+\]
+The case \(j=0\) is \(H_s\). Otherwise put \(P=P(s,j)\), \(P'=P(s,j-1)\).
+\begin{enumerate}
+\item Playing \(a\) disconnects that branch in the action system: \(a,b,Z\) are covered and \(b\) is now a probe at \(c\). This gives at least \(P'+13=P-1/2\).
+\item Playing \(b\) splits off \(R_4\), giving at least \(P-1\). Playing \(c\) isolates \(a\) between two covered neighbours, with four independent covered centres, giving at least \(P-3/2\).
+\item After an outer \(F\), \(ab\) is active. Playing \(a\) next gives at least \(P'+2+R_3\ge P-2\). Hence the price just after \(F\) is \emph{strictly} above \(P-2\). After an outer \(A\), playing \(a\) gives at least \(P'+L_{3,1}\ge P-2\), again establishing strictness one level up.
+\item An entrance at \(Z\) when \(s>0\) gives at least \(P-3/2\). Playing \(Z\) itself simultaneously marks every first vertex and leaves \(s\) far edges. This gives at least
+\[
+ s+13.25j=P-s/2-j/4\ge P-7/4>P-2 .
+\]
+\end{enumerate}
+The second moves in item 3 are witnesses to a pricing inequality, not required replies in a sum game. All children now exceed \(P-2\), and one is at least \(P-1/2\). Since \(P\) is integral or half-integral the test applies. In particular \(Y(2,3)\ge87/2\). The reduction at the ports of Theorem~\ref{thm:h100} leaves precisely \(h\) independent copies of this marked board. Add the lower prices and round at the end. Continuation yields the two claimed lower bounds on the original connected graph. This completes the second proof.
+
+\subsection{An exact, dispensable cross-check}\label{app:h100-check}
+
+The program \texttt{proofs/h100.py} builds the edge list and independently evaluates the two shadows using the arm reduction of Section~\ref{sec:prices}. The explicit positions are the three triples \((a,b,c)\), then \(Z\). At each \(c\) the four exchangeable centres are counted as \(f\) fresh ones, \(g\) covered one-arm centres and a bit for an exhausted probe. Only that bit is needed: every exhausted probe marks just \(c\). At \(Z\) the two private arms are counted separately from the branches. The program prepays one unit per arm, hence 26 units. It sorts the three triples only because their permutation fixes the input, the actions and the distinguished port. The recursion tests an open interval on the integer grid of mesh \(2^{-22}\); it fails on mesh exhaustion. No rounded floating-point value is used to decide a position.
+
+In the following table each entry is the true \emph{child} price, already restoring remaining prepayments and not charging the move itself. Both shadows agree in each displayed entry. Here \(T\) plays an entrance at \(Z\); the two rows mark \(Z\) only, or nothing. The state counts refer to the folded, normalized cache, not to raw edge masks.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Marks &\(a\)&\(b\)&\(c\)&\(F\)&\(A\)&\(Z\)&\(T\)&States\\
+\midrule
+\(Z\)&43&42.5&42&41.75&41.75&41.75&42&5,066\\
+\(\varnothing\)&43&42.75&42.375&41.875&41.75&41.75&42&5,519\\
+\bottomrule
+\end{tabular}
+\end{center}
+The open interval is \((43,43.75)\) in both rows, with simplest dyadic \(43.5\). Thus the marked sum even has the exact rounded prices; the unmarked connected graph still only inherits the lower bound. To reproduce both rows and the 125-edge graph run \texttt{python3 -B proofs/h100.py 1 0 h100.edges} from the package root. The graph generator also tests two copies joined by one edge and a three-copy ring with zero and 99 subdivisions.
+
+\subsection{What the earlier six-cycle boards do and do not show}\label{app:h46}
+
+Take the cycle in order \(0,2,3,1,4,5,0\). Give 4 and 5 two private triangle arms each. At 0 and 1 attach respectively \(f\) and \(g\) further double centres by edges. Thus the order is \(18+7(f+g)\). No vertex has degree below two. The following rows are assertions of \texttt{python3 -B proofs/controls.py}, using the same two-price recurrence without the three-branch sorting.
+\[
+\begin{array}{cc|rrrrrr}
+(f,g)&& (1,2)&(2,2)&(2,3)&(3,3)&(1,4)&(2,2)\\
+\text{marks}&& -&-&-&-&-&2,3\\
+ n&&39&46&53&60&53&46\\
+ x^-=x^+&&67/4&20&23&26&91/4&20\\
+ \#&&461&814&1261&1943&1035&269
+\end{array}
+\]
+For the 46-vertex board the two ports 2 and 3 may therefore be marked simultaneously at no price loss. Joining copies by edges between these ports along a tree and precovering all used ports leaves independent actions, just as for the common centre above. There is no merger of vertices. In particular two bridges at most per port preserve maximum degree four, and either starter needs at least \(20h\) steps on \(46h\) vertices. This is the old rate \(10/23\), not a strict improvement. On the two 53-vertex boards the exact disjoint prices do not exceed 23. These rows are tests of particular placements, not an upper bound on all six-cycle constructions or on arbitrary bridged copies.
+

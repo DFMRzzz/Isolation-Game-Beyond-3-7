@@ -1,0 +1,227 @@
+\section{Subcubic trees: exact gated families and how many there are}\label{sec:subcubic}
+
+There are three distinct questions here. A construction supplies a lower bound for \(\Tthree\). Matching it on every member of a specified library is an upper-bound problem on that library only. Counting the resulting trees changes neither bound. We give the stages in this order, separating the hand strategy from the finite certificate.
+
+\IfFileExists{chapters/en-07-old.tex}{\input{chapters/en-07-old.tex}}{}
+
+\subsection{Three shallow ports: a repeatable lower bound}\label{sec:gate-lower}
+
+A root move can be collected even after its mate has covered the root. The main danger is that Staller's time spent on roots might forfeit too many centres. To measure this cost, we count the middle edges that have died at centres not yet collected. A gate move can hurt three such edges, but it also contributes a move. This is the reason for the coefficient two in the account below.
+
+Fix notation. A rooted tree \(H\) has one root \(r\), two neighbours \(c\) called centres, and two disjoint arms \(c\,p\,b\,\ell\) at each centre. Denote their three edges in order by \(e_1,e_2,e_3\). Each \(p\) is a shallow point. This gives \(1+2+4\cdot3=15\) vertices. A board \(Z\) consists of two copies of \(H\) joined at their roots by an edge, not by identification. It has 30 vertices, 29 edges and eight possible shallow ports. A \emph{gate} is an added vertex adjacent only to shallow points.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.8cm,y=.76cm,
+ v/.style={circle,draw,inner sep=1.4pt,fill=white},p/.style={circle,draw=teal!70!black,fill=teal!25,inner sep=1.7pt}]
+\node[v,label=above:\(r\)] (r) at (0,0) {};
+\foreach \i/\y in {1/1,2/-1}{
+\node[v,label=left:\(c\)] (c\i) at (1.5,\y) {};
+\draw (r)--(c\i);
+\foreach \j/\k in {1/1,2/-1}{
+\node[p] (p\i\j) at (3,\y+.42*\k) {};
+\node[v] (b\i\j) at (4.5,\y+.42*\k) {};
+\node[v] (l\i\j) at (6,\y+.42*\k) {};
+\draw (c\i)--(p\i\j)--(b\i\j)--(l\i\j);
+}}
+\foreach \v/\n in {p11/p,b11/b,l11/\ell}{\node[above=2pt of \v] {\(\n\)};}
+\node[p] (g) at (11,0) {};
+\node[above right=0pt of g] {\(x\)};
+\foreach \i/\x/\y/\a in {1/8.5/1.2/1,2/8.5/-1.2/1,3/13.5/0/-1}{
+\draw[rounded corners] (\x-.7,\y-.45) rectangle (\x+.7,\y+.45);
+\node at (\x,\y) {\(H\)};
+\node[p] (s\i) at (\x+.7*\a,\y) {};
+\node[v] (t\i) at (\x-.7*\a,\y) {};
+\draw (g)--(s\i);
+\draw[dashed] (t\i)--++(-.7*\a,0);
+}
+\end{tikzpicture}
+\caption{Left: \(H\), with shallow points shaded. Right: a three-port unit on 46 vertices. Solid lines from \(x\) go to shallow points. Dashed lines indicate available root slots, not extra vertices.}\label{fig:gate}
+\end{figure}
+
+For the original three-port construction start with any \(h\)-vertex subcubic tree, \(h\ge1\). At each vertex put three separate copies of \(H\) joined via one shallow point each to a common gate. The gate has degree three. Realize the old tree edges by joining separate unused root slots at their ends. Of the \(3h\) slots, \(3h-2(h-1)=h+2\) are left. Match each to the root of a new \(H\). Expanding a vertex to a tree and connecting trees by a single edge along a tree creates no cycle. Every centre has degree three, each paired root degree three, and a used shallow point gained just one incident edge. Thus the result belongs to \(\Tthree\). It has
+\[
+ m=4h+2\ \text{copies of }H,\qquad q=m/2=2h+1\ \text{boards }Z,\qquad n=61h+30 .
+\]
+
+More generally use \(q\) disjoint \(Z\)'s and \(h_2,h_3\) gates of degree two or three. A shallow point has at most one external neighbour. Several gates may use the same board, the same half-board or even different arms of the same centre. There are no further edges and the full graph must be a tree. We call this the \emph{paired shallow-gate family}. Contracting each \(Z\) gives a bipartite tree: a gate cannot meet the same board twice without creating a cycle. Edge counting gives
+\begin{equation}\label{eq:gate-size}
+ q=1+h_2+2h_3,\qquad n=30q+h_2+h_3.
+\end{equation}
+
+\begin{theorem}[Full start, no direct shallow edges]\label{thm:gate-equality}
+For every tree of the paired shallow-gate family,
+\[
+                 D(T)=S(T)=13q.
+\]
+In particular the original order \(61h+30\) gives exactly \(26h+13\) moves with either starter. The lower bound below is a hand proof. The matching upper bound uses a fixed, computer-verified 30-vertex lemma.
+\end{theorem}
+
+\begin{proof}[Lower bound: collecting roots]
+There are \(m=2q\) roots. If both arms of one centre lead to gates, draw an auxiliary edge between those gates. The result is a forest. A cycle, including a pair of parallel edges, would expand to a cycle along the paths gate--shallow point--centre--shallow point--gate. Their interiors are disjoint. Root each auxiliary component and assign each edge to its child gate. Every double attachment thus has a responsible gate, and no gate is responsible for two centres.
+
+Until every root has been played, S plays an unplayed root. If D has just played a centre or arm in an \(H\) whose root is unplayed, take that root. If D has played a gate responsible for a centre whose root is unplayed, take that root instead. Otherwise any unplayed root will do. A root played by D is counted too.
+
+After each such S move, every \(H\) with unplayed root has never been entered at a centre or arm, and at most one arm of each of its centres has been hit by a gate move. Indeed, playing the responsible gate would have forced the root. Playing the mate covers the root but neither centre. Between consecutive S moves D can newly affect at most one centre in any fixed \(H\) unless he takes its root. Consequently the other centre still has a live \(e_1\), witnessing legality of the prescribed root play even if the root is covered. This argument also handles the first and last root: the game cannot end while a root remains to be collected.
+
+\emph{Then collect exposed centres.} Let \(X\) count gate plays. Let \(W\) count dead middle edges \(e_2\) at centres not yet played. A root kills no \(e_2\). A gate increases \(W\) by at most three. Any other move increases \(W\) by at most one: playing a centre removes it from this count. S has only taken roots in the first phase, and D has made at most \(m\) moves then, even if D starts. Therefore \(W\le m+2X\) at the cut.
+
+From then on S takes an unplayed centre with just one dead \(e_2\) whenever possible. Its other \(e_2\) is a witness, and \(W\) drops by one. Otherwise S takes an unplayed centre with two live middle edges if one exists, and plays arbitrarily if not. In this last case all middle edges are dead, so \(W\) cannot increase. After D, \(W\le m+2X+1\). If there is no singly exposed centre then \(W\) is even, as is \(m\), so the extra one disappears. If there is such a centre S removes it. This restores \(W\le m+2X\), including at termination after a D move, since at termination a live middle edge is impossible.
+
+At most \(m/2+X\) centres go unplayed. Every \(e_3\) requires a play on its own arm; these \(4m\) charges are distinct from roots, gates and centres. Counting only these compulsory contributions gives
+\[
+ 4m+m+X+2m-(m/2+X)=13m/2=13q .
+\]
+No assumption was made that a later re-entry on an arm is impossible. The same lower argument works if all roots and gates have already been covered but remain selectable.
+\end{proof}
+
+\subsection{An upper certificate that survives interleaving}\label{sec:gate-upper}
+
+The all-white upper strategy must allow a real gate to cover several ports and a covered gate to be played again if it was never selected. We prove a little more, to separate the price of a gate from the price of a direct connection. Allow also \(d\) direct edges \(p p'\) between different boards, still using each shallow point in at most one external incidence and still requiring a tree. Then
+\[
+ q=1+d+h_2+2h_3,\qquad n=30q+h_2+h_3 .
+\]
+\begin{proposition}\label{prop:gate-upper}
+With \(k=\max\{d-h_2,0\}\), the all-white values in this extended family satisfy
+\[
+ D(T)\le13q-\ceil{k/4},\qquad
+ S(T)\le13q-\floor{(k+1)/4}.
+\]
+In particular \(61D(T)\le26n+13\), \(61S(T)\le26n+39\).
+\end{proposition}
+
+\paragraph{Assigning roles.}
+In the quotient on boards and gates, the direct edges alone form a forest with component sizes \(s_j\), including singleton boards. Contract these components. In the remaining bipartite tree choose any component as root. Each gate has one parent component. Its edges to the other components lead to the \emph{parent ports} of those components, called \(T\)-ports. A board has at most one such port. A degree-three gate has two \emph{strong} \(T\)-ports; a degree-two gate has one \emph{weak} \(T\)-port. The port from the parent component to the gate is ordinary.
+
+Choose a set \(\mathcal B\) of direct edges and call their incident ports \(G\)-ports. Unchosen direct edges have ordinary ports. Prescribe odd \(\mathcal B\)-degree at all but one board in each odd component, excepting the board with weak \(T\) if present. In an even component prescribe all degrees odd unless it contains a weak \(T\), in which case except its board and any other board. Thus weak \(T\) always starts with even \(G\)-count. Each prescription contains an even number of odd vertices. Root the component and choose a parent edge exactly when the subtree below it contains an odd number of prescribed odd vertices. Adding these parities at each vertex proves that the prescription is realized. Parity is required only initially.
+
+\paragraph{The state of one board.}
+A flag on an external port records an outstanding obligation. The two flags of a direct edge retire together when either of its shallow endpoints is selected. The flags of a gate retire together when the gate is covered. A flagged \(p\) need not be white. What we maintain before every S turn is a \emph{real live} \(e_3\) on each flagged arm. In particular a reply at its \(p\) is always legal.
+
+For a board let \(L=(E,F,G,T)\). Its virtual live set \(E\) is a subset of the 29 internal edges and contains the true live internal edges. The flag sets satisfy \(G,T\subseteq F\), \(G\cap T=\varnothing\), \(|T|\le1\), retaining only current flags. The strength of \(T\) is fixed for the board. An ordinary original vertex acts by its \emph{internal} closed neighbourhood on \(E\). For S only, there is also a proxy for each arm not currently in \(G\), including an unused or retired port. It deletes just the internal edges incident to its \(p\). An action must hit a virtual edge. On flagged arms \(b,\ell\) are special S actions rather than ordinary actions, and D does not use them. Playing \(p\) or using its proxy retires its flag. Playing a centre can cover two shallow points but is not a retirement: it preserves both far edges.
+
+Here is why every S action is represented. For an original vertex hitting an internal edge use that action. If it hits only an external edge, its neighbourhood meets a white \(p\) on a flagged arm; the live \(e_3\) makes \(b\) white, so \(e_2\) is also live. If \(p\) plays only by hitting internal work at the other end, its own \(e_3\) witnesses the move as long as the flag is present. After retirement the opposite direct endpoint or the gate is covered and the move cannot rely on that external work. A gate play while the gate is white can be projected to the proxy of any adjacent white \(p\), using \(e_2\). If the gate is covered, project to an adjacent \(p\) incident to a live internal edge; such a point must exist for legality. The other ports retire as prescribed, ignoring additional real deletions on them. This explains both the persistence of proxies and the use of supersets for \(E\).
+
+\paragraph{Local inequalities.}
+For \(i\in F\), set \(\beta_i=[i\in G]\), \(\tau_i=[i\in T]\), \(\sigma_i=[i\text{ is a strong }T]\), \(\omega_i=\tau_i-\sigma_i\). Here brackets are zero-one indicators. All of the following states retire flag \(i\) and its role.
+\begin{description}
+\item[\(Q_i\)] Passive retirement: delete the incident internal edges of \(p_i\) if \(i\in G\), and otherwise leave \(E\) unchanged.
+\item[\(P_i\)] Apply the local closed-neighbourhood move at \(p_i\).
+\item[\(A_i\)] Delete all three edges of this arm.
+\item[\(L_i^\ell\)] Delete only \(e_2,e_3\) of this arm, as when playing \(\ell_i\).
+\end{description}
+For an ordinary action \(v\) write \(L_v\) for its successor and \(\beta_v=1\) only for an actual move at a \(G\)-port. Define integer accounts \(V,R\) in half-move units. On the empty board \(V=0,R=+\infty\). Otherwise first take the minimum
+\begin{equation}\label{eq:gate-R}
+ R(L)=\min\left\{
+ \begin{array}{ll}
+ V(L_v)-\beta_v & (v\text{ ordinary, original}),\\
+ V(Q_i)-2-\beta_i-\sigma_i &(i\in F).
+ \end{array}\right.
+\end{equation}
+Then take \(V(L)\) to be the maximum of the following list, omitting inapplicable lines:
+\begin{equation}\label{eq:gate-V}
+\begin{array}{ll}
+ 0,&\\
+ 2+R(L)+(R(L)\bmod2)&(G=T=\varnothing),\\
+ V(Q_i),\quad 2+\tau_i+V(P_i)&(i\in F),\\
+ 2-\beta_i-\sigma_i+V(A_i)&(i\in F),\\
+ 1+\omega_i+V(L_i^\ell)&(i\in F\setminus G),\\
+ \min\{1+V(L_v),4+R(L_v)\}-\beta_v &(v\text{ ordinary, including proxies}).
+\end{array}
+\end{equation}
+Residues are 0 or 1 even for a negative argument. \(R\) is a reply balance, not a game length; a reply financed elsewhere can make it negative. Each child loses an edge or a flag. At a single state \(R\) precedes \(V\), so there is no simultaneous fixed-point assumption.
+
+\begin{lemma}[Finite certificate]\label{lem:gate-kernel}
+For the full internal edge set \(E_0\), provided the initial \(G\)-count is even when \(T\) is weak,
+\[
+ V(E_0,F,G,T)\le26-\ceil{|G|/2}.
+\]
+\end{lemma}
+\begin{proof}
+Missing initial flags can be added temporarily as ordinary ones and retired for free using \(V(L)\ge V(Q_i)\). It is therefore sufficient to check all eight flags present. Sort the two arms at each centre, the two centres in each half and the two halves, preserving the edge to each parent. This is exactly the rooted binary symmetry of the board about the central edge. If there is a \(T\), place it first by transitivity. The maxima for \(j=|G|\) are
+\[
+\begin{array}{c|c|rrrrrrrrr}
+ &\#&0&1&2&3&4&5&6&7&8\\ \hline
+ T=\varnothing&21&26&25&25&24&24&23&22&21&21\\
+ T\ \text{strong}&36&26&25&25&24&24&23&22&22&-\\
+ T\ \text{weak}&18&26&-&25&-&24&-&22&-&-
+\end{array}
+\]
+The computation is the exhaustive recursion \eqref{eq:gate-R}--\eqref{eq:gate-V} on one 30-vertex board. Appendix~\ref{app:ports} gives the edge and move masks, a second implementation, the state counts and reproduction instructions. No multi-board minimax value enters the check.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gate-upper}]
+Let
+\[
+ U=\sum_{\text{boards }L}V(L)+\#\{\text{still flagged edges in }\mathcal B\}.
+\]
+Each selected edge is charged just once globally, not at both ends. We claim remaining lengths at most \(\lfloor U/2\rfloor\) on D's turn and \(\lceil U/2\rceil\) on S's. The following checks justify induction on the number of real live edges, grouping an S play with the required D reply when specified.
+
+\emph{Implementing a reply \(R\).} The first line of \eqref{eq:gate-R} makes D play locally. If a flagged \(p\) is chosen, apply \(Q\) to the other ports of the connection. This cannot increase their budgets. For a \(G\)-port the global edge term drops by one as well. The second line makes the initiating board passively retire the port using \(Q_i\); D plays another board's \(p\) on the same connection. That board pays at least \(2+\tau\) by the \(P\)-term. If \(i\) is a strong \(T\), choose the \emph{other strong} \(T\) at its gate, so the payment is at least three. If \(i\) is weak or ordinary the guaranteed payment is at least two; for a selected direct edge there is also the global unit \(\beta_i\). Any third port retires passively. This realizes a total decrease of at least \(V(L)-R(L)\). The effects on \(E\) of any \(G\)-retirement are valid since choosing either endpoint covers the opposite one.
+
+\emph{D is free to choose.} With a flagged edge of \(\mathcal B\) choose either end, saving two locally and one globally. With an uncovered gate choose a \(T\)-port there, saving at least three. Otherwise every \(G,T\) is empty. If \(U\) is odd choose a board of odd \(V\); if even choose any nonempty board. Apply \(R\). By the parity term of \eqref{eq:gate-V}, an odd \(V\) exceeds \(R\) by at least three: \(2+R+(R\bmod2)\) is even. Any \(V\) here exceeds \(R\) by at least two. Thus \(1+\lceil U'/2\rceil\le\lfloor U/2\rfloor\) for the new account \(U'\).
+
+\emph{An ordinary S play.} If the first alternative in the last minimum of \eqref{eq:gate-V} is smaller, the account drops at least one after the global term is included. This gives \(1+\lfloor U'/2\rfloor\le\lceil U/2\rceil\). Otherwise D makes the reply \(R(L_v)\) immediately. The pair saves at least four units. An empty board with \(R=+\infty\) can never demand this reply. Ties may use either alternative.
+
+\emph{A special S play.} At a direct edge, D takes the opposite \(p'\). Together with S's \(b\) or \(\ell\) this deletes all three edges of the first arm: for \(\ell\) it is the coverage of \(p\) from the opposite board that deletes \(e_1\). The first board pays at least \(2-\beta_i\) via \(A_i\), the other pays at least two, and the edge contributes \(\beta_i\). At a gate the reply does not cover the first board's \(p\), so \(b\) gives \(A_i\) but \(\ell\) gives only \(L_i^\ell\). A special play at an ordinary gate port is answered at a \(T\) of that gate; at a strong \(T\) it is answered at the other strong \(T\). In both cases the two boards pay at least one and three respectively. At the sole weak \(T\) the reply is on the parent side, and the two boards each pay at least two. This restores the far-edge invariant at a total saving of at least four. The opposite port is on a different board by the tree condition.
+
+\emph{Real legality.} No virtual \(p\) bearing a flag can be illegal when called for, because of the live far edge. A virtual ordinary D play may be unavailable in the real game because extra deletions were ignored. Perform its virtual update anyway: since it hits no real edge, containment persists. If the real game has not ended, with surviving flags play any flagged \(p\), updating the local \(P\) and remote \(Q\) as usual; this only decreases the account further. With no flags make any legal real play and ignore the extra deletion. No virtual ordinary D play other than \(p\) can remove the far edge of a flagged arm. If every virtual board is empty no flag can remain, all external edges are dead, and the real game has ended. If real play ends earlier there is no further cost. This proves the induction.
+
+\emph{Initial account.} Let \(e\) count even direct components with a weak \(T\), and \(a\) all even direct components. The number of boards of odd \(\mathcal B\)-degree is \(2(\sum_j\lfloor s_j/2\rfloor-e)\). Since \(\sum|G|=2|\mathcal B|\), the integer half-move account satisfies
+\[
+ U\le26q-\sum_j\floor{s_j/2}+e
+   =26q-(d+a)/2+e
+   \le26q-(d-e)/2\le26q-k/2 .
+\]
+Here \(\sum_j(s_j-1)=d\), \(a\ge e\), and \(e\le\min\{d,h_2\}\). Hence \(U\le26q-\lceil k/2\rceil\), giving the two starting formulas. Finally \(61\cdot13q-26n=13(1+d-h_2)\). For D subtract \(61\lceil k/4\rceil\); for S subtract \(61\lfloor(k+1)/4\rfloor\). The latter leaves at most 39, as seen by taking \(k\) modulo four.
+\end{proof}
+
+Taking \(d=0\) completes Theorem~\ref{thm:gate-equality}. The upper limit of the extended library is at most \(26/61\), attained asymptotically by \(h_2=d=0\). With only direct edges the upper rate is \(17/40\). For all of \(\Tthree\), Section~\ref{sec:limits} now gives the common lower bound \(26/61\) from the orders \(61h+30\). Its distance from \(3/7\) is \(1/427\). This does not establish an upper bound of \(26/61\) for all subcubic trees. Nor can the explicit saving \(1/1773\) in the older class bound be compared in magnitude with an unspecified general-tree \(\varepsilon\).
+
+In the separately precovered library of Appendix~\ref{app:premarked}, \(m\) counts individual \(H\)'s, not boards \(Z\), and direct edges go from a root to a shallow point rather than between shallow points. The common subfamily has \(m=2q\), all roots paired and no direct edge, with all roots and gates precovered on the comparison side. The agreement of values here follows from the hand lower strategy for that comparison and the full upper bound by continuation, not by treating the two definitions as interchangeable.
+
+\subsection{Counting unlabelled equality trees}\label{sec:z-growth}
+
+The game bounds leave room for a large amount of variation. Only the locations of the shallow ports will vary, and we must account for permutations of apparently different locations that yield the same tree.
+
+\begin{theorem}\label{thm:z-growth}
+For \(h\ge1\) let \(N_h\) count the unlabelled trees of the paired shallow-gate family with \(h\) gates of degree three, no other gates and no direct edges. Each has \(61h+30\) vertices and \(D=S=26h+13\). The ordinary limit exists and satisfies
+\[
+              \lim_{h\to\infty} N_h^{1/h}\ge \frac{11001}{1000}.
+\]
+\end{theorem}
+\begin{proof}
+In the contracted bipartite tree the \(h\) gates have degree three and the \(q=2h+1\) board vertices degree 1 through 8. Decorate a board by an injection of its neighbours into the eight shallow ports, modulo board automorphisms. The original graph recovers the decoration: the leaves are exactly the \(\ell\)'s and the point two steps inward from each leaf is its \(p\). Exactly the gates have three neighbours among the \(p\)'s. Deleting all gates gives the boards, whose central edge is the middle edge of a diameter. This proves both recoverability and that the local symmetries used here exhaust the possible relabellings. The value assertion follows from Theorem~\ref{thm:gate-equality}.
+
+Distinguish a terminal board and remove it, leaving a branch rooted at the gate formerly adjacent to that board. The root gate has two child boards. The inverse operation is unique, since the eight shallow points on a terminal board are equivalent. A terminal board always exists, and there are at most \(q\) choices before symmetry. If \(a_h\) counts these rooted branches, then
+\[
+                N_h\le a_h\le(2h+1)N_h .
+\]
+Set \(A(x)=\sum_{h\ge1}a_h x^h\). Let \(B(x)\) count a board attached to its parent gate, not counting that gate, and let \(\mathcal M(U)(x)=(U(x)^2+U(x^2))/2\). The operator counts unordered pairs with repetition: off the diagonal an ordered pair occurs twice, and on the diagonal the extra term supplies the other copy. The root gate is an unordered pair of boards. Fixing the parent port on a board leaves one port at the same centre, two at the other centre of the same half, and four in the other half. The residual groups act independently, by zero, one and two levels of binary exchange, respectively. An unused port contributes the empty object. Thus
+\begin{equation}\label{eq:z-ogf}
+ A=x\mathcal M(B),\qquad
+ B=(1+A)\mathcal M(1+A)\mathcal M(\mathcal M(1+A)).
+\end{equation}
+In particular there is no factor eight for choosing the nominal location of the parent port.
+
+Set \(a_0=1\) only for the following joining argument. Make a new root gate with two child boards. In the first, put a branch of size \(m>0\) at a port at distance two from the parent port; in the second, put a branch of size \(n>0\) at distance five. A zero-size input leaves that child board terminal. The two distances identify the two inputs despite unordered children, even when \(m=n\). This gives \(a_{m+n+1}\ge a_ma_n\). Hence \(\log a_{j-1}\), \(j\ge1\), is superadditive and bounded above linearly: plane rooted trees can be encoded by the up and down steps of a traversal, and each board admits only a bounded number of ordered port assignments. All \(a_h\) are positive. Dividing a long index into equal blocks with bounded remainder proves that \(\lim a_h^{1/h}\) exists. It is the reciprocal of the radius of \(A\) by the root test, and the polynomial factor above gives the same limit for \(N_h\).
+
+For a rational certificate put \(x=1000/11001\). If \(A(x)=a<\infty\), then \(B(x)\) is finite and nonnegativity gives \(A(x^2)\ge x^2\), \(\mathcal M(1+A)(x^2)\ge1+x^2\), and \(B(x^2)\ge1+3x^2\). The coefficient three counts one child gate at distance two, four or five. Set
+\[
+ u=1+a,\qquad v=(u^2+1+x^2)/2,\qquad w=(v^2+1+x^2)/2,\qquad b=uvw .
+\]
+Then \(B(x)\ge b\) and \eqref{eq:z-ogf} implies \(F(a):=b^2+1+3x^2-2a/x\le0\). But \(F(a)-a^2\) is convex for \(a\ge0\): the coefficients of \(b^2\) are nonnegative and the quadratic coefficient is at least one. At \(a_*=107/500\), substitution and integer cross-multiplication give
+\[
+ F(a_*)>3/2000,\qquad -3/500<F'(a_*)<0,\qquad
+ F'(a)=2b(vw+u^2w+u^2v^2)-2/x .
+\]
+The tangent inequality therefore yields
+\[
+ F(a)\ \ge\ F(a_*)+F'(a_*)(a-a_*)+(a-a_*)^2
+   \ \ge\ F(a_*)-F'(a_*)^2/4
+   \ >\ 3/2000-9/10^6>0 ,
+\]
+a contradiction. For an exact arithmetic check see \texttt{proofs/growth.py}. Hence the radius cannot exceed \(1000/11001\), proving the stated lower bound without rounding an approximate root.
+\end{proof}
+
+The exponent is per gate, equivalently per 61 additional vertices on these orders. This is not a bound on \(N_{h+1}/N_h\). Nor are these the counterexamples counted in Section~2: here \(7(26h+13)-3(61h+30)=1-h\le0\). A larger count of trees attaining a fixed game value cannot raise that value.
+

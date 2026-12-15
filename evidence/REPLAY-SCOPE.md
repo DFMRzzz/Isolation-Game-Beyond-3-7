@@ -1,0 +1,11 @@
+# Replay scope
+- Frozen short edition and the 68-file interim pack were recovered from their delivered copies and checked against their original SHA-256. The interim manifest and log describe the historical subset; the final top-level manifest covers this snapshot.
+- Small threshold checks verify the 23- and 30-point certificates and reject a removed required reply. The composition script includes the equal-order comparison and its four-copy tests.
+- W54 checks the frozen proof table. Full mode regenerates it, compares bytes, and rejects a deliberate deletion. This is not an exhaustive tree census.
+- Both H100 proofs in the paper are hand proofs. The folded H100 script corroborates only the single precovered and white board prices; the H100 generator checks the graph structure.
+- pair18.js checks the fixed C18 price-two pair; pair_sym_circ.js records additional fixed pairs.
+- certify-A.py checks every relevant original move orbit and transports the frozen representatives. It does not by default recompute all numerical continuations nor certify all values of the repaired H108-RL. The optional historical replay requires its original compiled engine and dependencies.
+- The older 004B/004E fixed kernels support the quantitative subcubic proof. They are not new exploratory enumeration. Private acceptance records precisely which commands were run.
+- branch_prices.py checks eighteen small root/closure boards and both fully white sides of the 25-to-30-point bridge example with the actual original hit sets. It is not a search over all branch shapes.
+- proofs/z30-audit.js independently reconstructs the port-type orbit/check counts. Its full check is selected by --full; proofs/z30.js is the main fixed-board check.
+- In the 004E chain, the already documented upper endpoint is v2. Later smaller proposed budgets are not used. The original 008 working fragments are treated as historical when their final source is missing; the current strict-gap argument follows its self-contained replacement.

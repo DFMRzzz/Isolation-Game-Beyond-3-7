@@ -1,0 +1,30 @@
+\newcommand{\modulefigure}{%
+\begin{tikzpicture}[x=0.67cm,y=0.65cm,nd/.style={circle,draw=teal!80!black,fill=white,inner sep=1.65pt}, leaf/.style={nd,fill=teal!27}]
+\node[nd,label=above:{\(\ell\)}] (L) at (0,3.7) {};
+\node[nd,label=right:{\(r\)}] (R) at (0,2.6) {};
+\draw[thick] (L)--(R);
+\foreach \i/\x in {1/-4,2/0,3/4}{
+\node[nd,label=above left:{\(c_{\i}\)}] (C\i) at (\x,1.5) {};
+\draw[thick] (R)--(C\i);
+\foreach \j/\s in {1/-1,2/1}{
+\node[nd] (A\i\j) at ({\x+\s*.7},.5) {};
+\node[nd] (B\i\j) at ({\x+\s*.85},-.35) {};
+\node[leaf] (D\i\j) at ({\x+\s},-1.25) {};
+\draw (C\i)--(A\i\j)--(B\i\j);
+\draw[line width=1.25pt,teal!85!black] (B\i\j)--(D\i\j);
+}}
+\node[anchor=west,scale=.88] at (4.95,0.5) {\(a\)};
+\node[anchor=west,scale=.88] at (5.1,-.35) {\(b\)};
+\node[anchor=west,scale=.88] at (5.3,-1.25) {\(d\)};
+\end{tikzpicture}}
+\newcommand{\skeletonfigure}{%
+\begin{tikzpicture}[x=.93cm,y=.65cm,pt/.style={circle,draw=teal!85!black,fill=teal!22,minimum size=13pt,inner sep=1pt}]
+\foreach \i/\x/\y in {1/0/1.8,2/1.25/1.8,3/2.5/1.8,4/1.25/3}{
+ \node[pt] (p\i) at (\x,\y) {\(\ell_{\i}\)};
+ \node[draw,rounded corners=2pt,fill=black!4,inner sep=3pt] (b\i) at (\x,{\y-0.78}) {\scriptsize \(B_{\i}\)};
+ \draw[black!55] (p\i)--(b\i);
+ \node[pt] (q\i) at ({\x+5.2},\y) {\(\ell_{\i}\)};
+}
+\draw[very thick,teal!75!black] (p1)--(p2)--(p3) (p2)--(p4) (q1)--(q2)--(q3) (q2)--(q4);
+\draw[->,thick] (3.05,1.85)--(4.5,1.85) node[midway,above] {\(\operatorname{dist}=5\)};
+\end{tikzpicture}}

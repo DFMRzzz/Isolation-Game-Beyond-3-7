@@ -1,0 +1,129 @@
+\section{What a starting pair forgets: prices of independent games}\label{sec:prices}
+
+\subsection{A nine-vertex obstruction}\label{sec:composition-nine}
+Playing several boards does not mean playing them to completion one at a time. The turn on which a player leaves a board is part of the strategy. Here are three trees; labels are local to a tree, and juxtaposition denotes an edge.
+\[
+ A:\ 01,02,03,14;\qquad
+ B:\ 01,03,12,24;\qquad
+ C:\ 01,02,13 .
+\]
+Thus \(B\) is the path \(3,0,1,2,4\), and \(C\) the path \(2,0,1,3\). Each board alone has starting pair \((D,S)=(1,2)\). In \(A\) a play at 0 or 1 ends the game; 2 or 3 leaves one edge; 4 leaves a two-edge star with centre 0. Even the covered point 1 can only hit \emph{both} remaining edges, so this star takes exactly one move. In \(C\) an internal play ends the game and an end play leaves one edge. In \(B\) the middle play ends the game, a play adjacent to an end leaves an edge, and an end play leaves three consecutive white vertices. The middle of that triple clears it. But after opening at 3, for example, the covered point 0 may still be played to hit 1 alone, leaving \(24\) active.
+
+Consequently, writing \(+\) for true disjoint play,
+\[
+ (D,S)(A+C)=(3,3),\qquad (D,S)(B+C)=(3,4).
+\]
+For D first, clearing the five-vertex board leaves S two moves on \(C\). No first play can do better: clearing a board gives S two on the other, and otherwise two nonempty boards remain. For S first on \(A+C\), opening at 4 of \(A\) forces at least three, and D can always clear the untouched board, leaving at most one. On \(B+C\), S opens at 3 of \(B\). If D takes the triple, \(C\) still supplies two moves; if D plays in \(C\), S shortens the triple via 0. A nonclearing D play in the triple leaves two nonempty boards. Conversely, by clearing the untouched board D leaves a remainder taking at most two. The discrepancy in the starting pairs is real. Its amplification below will affect both starters.
+
+\subsection{Two one-sided pass rules}\label{sec:shadows}
+Use the target formulation of Section~\ref{sec:rules} more generally: \(E\) is finite and a fixed finite family \(M_i\subseteq E\) covers \(E\). At nonempty \(R\subseteq E\) one plays any \(i\) hitting \(R\), scores one and leaves \(R_i=R\setminus M_i\). The two players minimize and maximize the same total score. Write \(d,s\) for the two remaining lengths. The system for a graph uses its \emph{original} closed neighbourhoods, not those of the residual white graph. A sum is independent if each legal action plays on just one summand with its original effect there, and every such local action is available. White components joined by a common playable covered point are not necessarily independent.
+
+In the \emph{lower shadow}, D alone may pass at any nonterminal position, scoring zero and leaving the turn to S. In the \emph{upper shadow}, S alone may do so. A pass is global; there is no free turn on each board. Neither rule admits consecutive passes, and play stops as soon as no targets remain. Writing signs for the two variants, we have
+\[
+ d^-\le d\le d^+,\qquad s^-\le s\le s^+.
+\]
+Indeed, enlarging just the minimizer's options cannot increase the value and enlarging just the maximizer's cannot decrease it. The shadow recurrences, always evaluated first for the player who cannot pass, are
+\[
+\begin{aligned}
+ s^-(R)&=1+\max_i d^-(R_i),&
+ d^-(R)&=\min\{s^-(R),1+\min_i s^-(R_i)\},\\
+ d^+(R)&=1+\min_i s^+(R_i),&
+ s^+(R)&=\max\{d^+(R),1+\max_i d^+(R_i)\}.
+\end{aligned}
+\]
+All four initial values at the empty set are zero. The two recurrences are distinct games; we never give both players the pass.
+
+For either sign put \(x^\pm(\varnothing)=0\). Given that sign's prices of the children, choose from the open interval
+\begin{equation}\label{eq:price-interval}
+ \left(\max_i x^\pm(R_i),\ 2+\min_i x^\pm(R_i)\right)
+\end{equation}
+the dyadic rational with smallest reduced denominator. Integers have denominator one. If tied, take the \emph{smaller} number in the lower shadow and the \emph{larger} in the upper. The two recursions operate from the leaves up, not by breaking ties just at the root. The following proof is elementary; compare the general subject of mean play in sums of games \cite{Hanner1959}.
+
+\begin{theorem}[Add first, round once]\label{thm:prices}
+The prices exist and are monotone in the remaining set for a fixed hitting family. For arbitrary independent summands \(R_1,\ldots,R_m\), not necessarily isomorphic, set \(X^\pm=\sum_j x^\pm(R_j)\). Then
+\[
+ d^\pm\Big(\sum_j R_j\Big)=\floor{X^\pm},
+ \qquad s^\pm\Big(\sum_j R_j\Big)=\ceil{X^\pm}.
+\]
+The price of the sum itself is \(X^\pm\). If the two prices agree at each root, both formulas are exact for unmodified play.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence and monotonicity.} Fix a sign and suppress it. Induct jointly over the size of the remaining set, including subsets not reachable from any precoverage. For two children \(Y=R_i,Z=R_j\), put \(U=R\setminus(M_i\cup M_j)\). If \(i\) hits \(Z\), the interval at \(Z\) and induction give
+\[
+ x(Z)<2+x(U)\le2+x(Y).
+\]
+Otherwise \(Z=U\subseteq Y\) and the same strict inequality holds. Hence the children have span strictly below two. The interval is nonempty, and dyadics are dense. Two distinct simplest nonintegers cannot tie: between their odd numerators lies an even one which reduces the denominator. The interval has length at most two, so the only possible tie is between consecutive integers. All prices are nonnegative.
+
+Let \(\varnothing\ne A\subsetneq B\). Every legal \(i\) on \(A\) is legal on \(B\), and \(x(A_i)\le x(B_i)<x(B)\). For each \(j\) legal on \(B\), either it is legal on \(A\), so \(x(A)<2+x(A_j)\le2+x(B_j)\), or \(A\subseteq B_j\) gives \(x(A)\le x(B_j)\). If \(x(A)>x(B)\), each selected price would lie in the other's interval. This contradicts the common fixed order of preference: denominator first, and the prescribed tie direction second. The empty case is immediate.
+
+\emph{One-step bounds.} On a nonempty board write \(x\) for its price and \(1/\eta\) for its reduced denominator. Put \(z_i=1+x(R_i)\), \(a=\min_i z_i\), \(b=\max_i z_i\). The pricing interval is \((b-1,a+1)\), so \(x-1<z_i<x+1\). If \(x\) is nonintegral, both \(x-\eta\) and \(x+\eta\) have smaller denominator and are excluded. Thus
+\begin{equation}\label{eq:price-fast}
+ a\le x-1+\eta,\qquad b\ge x+1-\eta .
+\end{equation}
+The same holds if \(x\) is the unique integer in the interval, with \(\eta=1\). In an integer tie, the lower shadow retains \(b\ge x\), since \(x-1\) is excluded; the upper retains \(a\le x\), since \(x+1\) is excluded. We do not need both inequalities for either side of a tie.
+
+\emph{The sum.} Induct on the total number of remaining targets. The empty sum is trivial. Put \(X=\sum_j x_j\). A real move in board \(j\) gives total price including its unit cost \(Y=X-x_j+z_i\), so \(X-1<Y<X+1\). By induction, for D that option costs \(\lceil Y\rceil\ge\lfloor X\rfloor\); for S it costs \(\lfloor Y\rfloor\le\lceil X\rceil\).
+
+If some price is nonintegral, choose a board with the largest denominator, say \(1/\eta\). The total \(X\) is a multiple of \(\eta\), even if the fractions cancel. Using \(a\) for D and \(b\) for S in this board gives
+\[
+ Y_D\le X-1+\eta\le\lfloor X\rfloor,\qquad
+ Y_S\ge X+1-\eta\ge\lceil X\rceil.
+\]
+For instance if the fractional part is positive it lies between \(\eta\) and \(1-\eta\); otherwise the bounds are immediate. These outcomes already give the formula on real moves, so the one permitted pass does not improve the optimum.
+
+If all prices are integers, in the lower shadow S has an option of value at least \(X\) on any nonempty summand by \(b\ge x_j\), so \(s^-=X\). D can pass to give \(d^-=X\) as well. In the upper shadow D first gets \(d^+=X\) by \(a\le x_j\), and S can pass for \(s^+=X\). This proves the rounded formulas for arbitrary finite sums.
+
+To identify the price of the sum as a single board, take \(h\) independent copies of it. The formulas give the same integer whether one groups by copies or not. Divide by \(h\) and let \(h\) grow. Equality of both root prices then traps each original value between identical bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:forest-price}
+If \(d\le s\) at the root and at every descendant, the two prices agree throughout. In particular partially covered forests have a common price \(\mu\); for a sum of such forests the true values are the floor and ceiling of the sum of the \(\mu\)'s. A summand with \(d=s\) contributes exactly that integer to either starting value.
+\end{corollary}
+\begin{proof}
+Use induction. When all children have common prices the real values at the parent are \(d=\lceil a\rceil\), \(s=\lfloor b\rfloor\). If the interval \((b-1,a+1)\) contained two integers \(k,k+1\), then \(a>k\) and \(b<k+1\), implying \(d>s\). Thus there is no tie and the two prices coincide. For forests the required order holds for every reachable precovered position by \cite[Theorem 4.2]{BDJKR}. This application does not assume the order for arbitrary deletions of targets.
+\end{proof}
+
+\subsection{Amplification and two boundaries of the result}
+In Section~\ref{sec:composition-nine} a one-move remainder has price 1. The three-vertex remainder on \(B\) has children of prices 0 and 1, hence price \(3/2\). Consequently \(A,C\) both have interval \((1,2)\), but \(B\) has interval \((3/2,2)\). Therefore
+\[
+ \mu(A)=\mu(C)=3/2,\quad \mu(B)=7/4,\quad
+ \mu(A+C)=3,\quad\mu(B+C)=13/4.
+\]
+On \(4j\) copies of the nine-vertex sums the starting pairs are \((12j,12j)\) and \((13j,13j)\). Both components of the pair have lost the quarter when one records only \((1,2)\). Equally, multiplying the separate one-board upper values is not a calculation of the sum game.
+
+A cycle of length six shows the importance of the tie rule. Every first move leaves a white three-vertex path and a probe at an end. This remainder has price \(3/2\). The root interval \((3/2,7/2)\) contains 2 and 3; the lower and upper prices are 2 and 3, whereas the true pair is \((3,2)\). In particular, shadow bounds \(2h,3h\) for \(h\) copies are not a statement that either is the exact value. Even agreement of root prices elsewhere does not force agreement at every descendant.
+
+Finally, the theorem does not price new bridges. For example joining two \(K_2\)'s at their ends by a new edge gives \(P_4\), changing \((2,2)\) to \((1,2)\). A sufficient condition for a \emph{lower} comparison is to precover both endpoints of every new joining edge: a move can then hit no active target across such an edge, but the covered endpoints remain available on their own boards. The resulting root prices are those of the \emph{precovered} boards. Continuation, not additivity of an unmodified connected graph, transfers the resulting lower bounds. Section~\ref{sec:h100} gives an application in which this distinction matters.
+
+\subsection{An exact reduction for paired private arms}\label{sec:fold}
+Some of the fixed checks below would be unnecessarily large if every private triangle or path were stored. Here is the precise reduction, including what happens when a player deliberately enters at the far end. It works on either shadow, also when the skeleton contains cycles.
+
+At any designated centre \(c\) of a finite simple graph attach two private arms, each a new \(c,u,v,w\) path, optionally with the additional edge \(uw\). The new vertices have no other incidences. Start with untouched arms, or allow a covered centre to have a single intact arm left. A \emph{clean} state has two intact arms at each still white designated centre, zero, one or two at each covered one, plus possibly detached independent one-move pieces. A white single arm, a port with further attachments, or a partially covered arm is not implicitly of this form: keep it explicit if needed. At a centre with several pairs only one pair need be designated; any others stay explicit.
+
+\begin{lemma}\label{lem:arm-choices}
+At a clean state in either shadow, charge detached units in advance. Among arm plays D need consider only \(u\). On S turns an optimal play exists at a skeleton vertex or as the permitted pass, provided the remaining game is nonempty.
+\end{lemma}
+\begin{proof}
+The hit set of \(u\) contains those of \(v,w\); D's assertion follows from monotonicity. In either shadow \(d^\pm\le s^\pm\). A detached unit adds one to both values by Theorem~\ref{thm:prices}. A player need not start with such a unit: carrying out an optimal action of the nonempty remainder leaves the unit to be added to the successor, and the same is true of a permitted pass.
+
+Induct on the number of active targets. Suppose S enters a pair at a white centre \(c\). D immediately plays the other entrance, legal because of its far edge. After two turns both arms are exhausted and \(c\), but no other skeleton vertex, has been covered. Write \(G\) for the remaining position, suppressing the sign. This S choice therefore costs at most \(2+s(G)\). Now precover \(c\) and both entrances instead. This gives \(G\) plus two independent far edges. If \(G\) is nonempty, induction supplies an optimal skeleton action or a pass there, also attaining \(2+s(G)\) in the presence of those edges. Lift that action to the original board: it is legal and continuation cannot lower its return, since it leaves a superset of the targets after the corresponding action. A pass lifts by monotonicity of \(d\). If \(G\) is empty, \(c\) itself leaves two units and suffices.
+
+If \(c\) was already covered, every S play inside an intact arm exhausts just that arm, giving \(1+d(G)\) for the remainder \(G\). Precovering its entrance instead gives \(G\) plus one unit. When \(G\) is nonempty, the same comparison supplies an alternative giving at least \(1+s(G)\ge1+d(G)\); otherwise take \(c\). The restricted plays preserve cleanliness. A far play by S can create an unclean intermediate position; we used the immediate counter there, not a recursive assumption of cleanliness. In particular a covered entrance could otherwise be a legal way back into a white centre.
+\end{proof}
+
+Prepay \(B=\sum_i t_i\) units, where \(t_i\) counts intact designated arms at vertex \(i\). A skeleton vertex is white if incident to a live skeleton edge or if uncovered and bearing an intact arm. Discard white isolates without arms after every update. Keep covered vertices as possible moves. Two types of real options suffice:
+\begin{description}
+\item[\(V(i)\).] If the skeleton closed neighbourhood of \(i\) meets white, or \(t_i>0\), cover that neighbourhood and set \(t_i=0\). Charge 1. The old \(t_i\) arms become independent terminal edges, exactly paid by their reserves.
+\item[\(A(i)\).] If \(t_i>0\), play an entrance. Cover only \(i\) on the skeleton and decrease \(t_i\) by one. Charge 0, as one prepaid arm has been used.
+\end{description}
+Offer both lists to each player, retaining the appropriate shadow pass. If a compressed move has charge \(c_i\) and leads to compressed price \(v_i\), set \(z_i=c_i+v_i\) and use the same simplest-dyadic rule in
+\[
+                 (\max_i z_i-1,\ \min_i z_i+1).
+\]
+Add \(B\) back at the root. To justify this step induct on the height of the compressed state. For a represented physical move, \(z_i\) equals one plus the physical child price minus the current \(B\), by the induction hypothesis including detached units. Thus the span of the \(z_i\) is strictly below two, inherited from the full physical interval. The proof of Theorem~\ref{thm:prices} from the one-step bounds onward applies unchanged to these integer charges, since adding an integer commutes with either rounding. In every independent sum, the compressed shadow values plus the total reserve equal the ordinary shadow values by the lemma and the telescoping of the reserve. Apply this to \(h\) copies and divide by \(h\) to identify the prices themselves. This reasoning does not assert that an arbitrary game with integer charges has a nonempty pricing interval.
+
+A useful secondary reduction counts exchangeable private centres on one host as fresh, covered with one arm, or exhausted. Exhausted centres with the same host retain a single copy of the action marking that host. When the host is covered, each already covered one-arm centre detaches at net price \(1/2\); marking a fresh double centre as well leaves net price 1. These follow by subtracting prepayment from \(3/2\) and 3, respectively. A covered skeleton vertex joining two active white vertices must still be kept when splitting a position into independent parts. The code therefore uses connectivity through edges with \emph{at least one} white endpoint for this purpose.
+
+\paragraph{Exact arithmetic.} At denominator \(q=1,2,4,\ldots\) and endpoints \(l,r\) of an open interval, allowed numerators run from \(\lfloor ql\rfloor+1\) to \(\lceil qr\rceil-1\). Stop at the first nonempty range. The small verifier \texttt{proofs/price.py} compares this recursion with ordinary and both one-sided integer minimax recurrences using the original hit sets. The local checks in Appendix~\ref{app:h100-check} instead use the reduction above.
+

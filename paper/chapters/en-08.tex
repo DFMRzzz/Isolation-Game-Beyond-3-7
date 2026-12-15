@@ -1,0 +1,124 @@
+\section{Graphs without an isolated edge, and graphs of minimum degree two}\label{sec:hg}
+The class \(\Gclass\) excludes \(K_2\) components, not isolated vertices. The class \(\Hclass\) requires minimum degree at least two. Thus the lower bound \(47/108\) from the tree construction of Section~5 applies to \(\Gclass\), since each of those trees is connected with more than two vertices. It does not apply to \(\Hclass\), because the trees have leaves. The new construction for \(\Hclass\) uses triangles instead of terminal paths and, crucially, shares one centre among three branches. We first record the common upper estimates and the limitations of earlier finite boards.
+
+\IfFileExists{chapters/en-08-old.tex}{\input{chapters/en-08-old.tex}}{}
+
+\subsection{A shared centre and a 100-vertex board}\label{sec:h100}
+A private arm of a centre \(C\) consists of a new triangle \(uvw\) and the single joining edge \(Cu\). Its entrance is \(u\), its far edge \(vw\). A double centre is one with two disjoint private arms. The word private excludes every further incident edge at \(u,v,w\).
+
+Use one double centre \(Z\) and three disjoint paths \(a_i b_i c_i\) for \(1\le i\le3\). Join \(Z\) to every \(a_i\), and \(c_i\) to four distinct double centres used nowhere else. There are no further edges. This is the board \(B_{100}\): the paths contribute nine vertices, and the \(1+3\cdot4=13\) double centres with their arms contribute \(13\cdot7=91\). The vertex \(Z\) is not a bare connector.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.82cm,y=.65cm,
+ c/.style={circle,draw=teal!75!black,fill=teal!18,inner sep=1.5pt},
+ v/.style={circle,draw,fill=white,inner sep=1.4pt}]
+\node[c,label=left:\(Z\)] (Z) at (0,0) {};
+\foreach \i/\y in {1/2.7,2/0,3/-2.7}{
+ \node[v,label=above:\(a_{\i}\)] (a\i) at (1.5,\y) {};
+ \node[v,label=above:\(b_{\i}\)] (b\i) at (2.9,\y) {};
+ \node[v,label=above:\(c_{\i}\)] (c\i) at (4.3,\y) {};
+ \draw (Z)--(a\i)--(b\i)--(c\i);
+ \foreach \j in {1,...,4}{
+ \node[c] (d\i\j) at (5.65,{\y+1.5-.6*\j}) {};
+ \draw (c\i)--(d\i\j);
+ }}
+\node[c,label=left:\(C\)] (C) at (8.3,1.7) {};
+\foreach \s in {-1,1}{
+ \node[v] (u\s) at (9.4,{1.7+.75*\s}) {};
+ \node[v] (v\s) at (10.65,{1.7+1.3*\s}) {};
+ \node[v] (w\s) at (10.65,{1.7+.25*\s}) {};
+ \draw (C)--(u\s)--(v\s)--(w\s)--(u\s);
+ \draw[very thick,teal!75!black] (v\s)--(w\s);
+}
+\node[font=\small] at (9.2,3.05) {\(u\)};
+\node[font=\small] at (11,3.05) {\(v\)};
+\node[font=\small] at (11,1.95) {\(w\)};
+\foreach \i/\x/\y in {1/7.8/-1.5,2/9.5/-.8,3/11.2/-1.5,4/9.5/-3.25}{
+ \node[c,label=below:\(Z_{\i}\)] (k\i) at (\x,\y) {};
+}
+\draw (k1)--(k2)--(k3)--(k4)--(k1);
+\end{tikzpicture}
+\caption{Each filled node at left expands as at upper right, retaining its displayed neighbours. At lower right only the links between ports of four copies are drawn. Subdivision of a link adjusts the order.}
+\label{fig:h100}
+\end{figure}
+
+\begin{theorem}\label{thm:h100}
+For \(n=100h+r\), \(h\ge3,\ 0\le r\le99\), a connected simple cactus \(G\) of minimum degree two and maximum degree seven satisfies
+\[
+    D(G)\ge \left\lfloor87h/2\right\rfloor,\qquad
+    S(G)\ge \left\lceil87h/2\right\rceil .
+\]
+In particular both extremal lower limits on connected members of \(\Hclass\) are at least \(87/200\). The unrestricted class has this lower bound for its common limit.
+\end{theorem}
+
+\paragraph{The interface.} Take \(h\) copies, join their \(Z\)'s in a cycle, and subdivide one cycle edge \(r\) times. The only cycles are this large cycle and the private triangles; they do not share edges. Each \(Z\) has degree seven, each \(c_i\) degree five, and each other vertex degree two or three. For an infinite subsequence one may instead join ports along a path. With two copies use a single edge, never a doubled edge.
+
+In a comparison game on the same original graph precover every \(Z\) and all subdivision vertices. This kills every link, \emph{and} no move in one board hits a live edge in another: its only possible contact there is a covered \(Z\), all of whose incident edges are dead. Subdivision vertices have no effect. In its own board the covered \(Z\) can still hit three first vertices and two triangle entrances at once. Thus there are \(h\) independent precovered boards, but their three branches cannot yet be declared independent.
+
+\subsection{A direct hand strategy on the quarter grid}\label{sec:h100-direct}
+The following proof of Theorem~\ref{thm:h100} does not use a sum theorem, arm folding, or a computer. The second proof in Appendix~\ref{app:h100} uses the prices of Section~\ref{sec:prices}. They share the board and local identifications, so the two methods are not independent in every respect.
+
+\begin{proof}
+Maintain a comparison position whose active edges form a subset of the actual ones, starting with the precoverage above. For each real D play in a private arm simulate its entrance \(u\), since \(N[v],N[w]\subseteq N[u]\). Simulate all other D plays verbatim. If the simulated play hits nothing, do nothing on the comparison board. All S plays prescribed there are made in the actual game. Inclusion of active edges persists, so every prescribed S play is legal. If the comparison game ends first, further real moves only strengthen the lower bound.
+
+Partition comparison work into pieces so that each move still has an effect on at most one piece. A piece has a nonnegative score \(P\in\frac14\mathbb Z\). These scores are targets, not claims of exact local value. Put \(d_P=\gcd(4P,4)/4\); it is \(1,1/2,1/4\) at integers, nonintegral halves and the remaining quarters respectively. Write \(T\) for total score. Verify two rules:
+\begin{enumerate}
+\item In each nonempty piece a free S turn has a move dropping its score by at most \(d_P\).
+\item Each D move drops the score by \emph{strictly less} than two, or permits a legal immediate S reply dropping at most two in the two moves together.
+\end{enumerate}
+These imply the lower bounds \(\lfloor T\rfloor,\lceil T\rceil\) for D and S turns. At a free S turn pick a nonempty piece with smallest \(d_P\); then \(T\) is a multiple of \(d_P\) and \(1+\lfloor T-d_P\rfloor\ge\lceil T\rceil\). After an ordinary D turn \(T'>T-2\) gives \(1+\lceil T'\rceil\ge\lfloor T\rfloor\); this includes a failed simulation. After a required reply \(T''\ge T-2\) gives \(2+\lfloor T''\rfloor\ge\lfloor T\rfloor\). Induct on the number of real active edges. A comparison position with no work has score zero.
+
+\paragraph{Far edges and covered centres.}
+When a centre is played, each intact private triangle there leaves just its far edge. This is one independent unit of score one: only a play within its own arm can touch it, and even its entrance has no remaining influence outside the arm. A covered centre with \(s=0,1,2\) intact arms and no other active influence is a piece \(H_s\) of score \(3s/2\). S plays the centre, leaving \(s\) units, a drop \(s/2\le d_P\). D plays the centre or removes an arm at its entrance; the drop is at most \(3/2\).
+
+\paragraph{A covered host.}
+In \(R_i\) a covered \(c\) is joined to \(i\) white double centres, with no other active influence. Here and below the displayed child scores exclude the moves already played. Give the following scores:
+\[
+\begin{array}{c|ccccc}
+ i&0&1&2&3&4\\\hline
+ R_i&0&13/4&13/2&19/2&25/2\\
+ \min P'&-&3/2&19/4&8&11
+\end{array}
+\]
+For \(i>0\) the move \(c\) leaves \(3i\); a centre leaves \(2+R_{i-1}\); an entrance leaves \(3/2+R_{i-1}\). In the last two cases both the chosen or affected centre and \(c\) are covered, so no move acts on both resulting pieces. The last row gives the minimum of these three options, strictly above \(R_i-2\). The free S move \(c\) drops \(1/4,1/2,1/2,1/2\), as required.
+
+\paragraph{A white host with a probe.}
+In \(L_{i,j}\) the white \(c\) has \(i\) white double centres, \(j\) covered centres with one arm each, and a covered \(b\) that can hit \(c\) alone. Only the following three scores are needed:
+\[
+ L_{3,0}=10,\qquad L_{3,1}=23/2,\qquad L_{4,0}=13.
+\]
+Use \(F\) for taking a centre and \(A\) for taking one of its entrances. The complete D list, after the entrance simulation, is as follows.
+\[
+\begin{array}{ll}
+ \text{move}&\text{remaining score}\\\hline
+ b & R_i+3j/2\\
+ c & 3i+3j/2\\
+ F\text{ at a white centre}&2+R_{i-1}+3j/2\\
+ F\text{ at a covered centre }(j=1)&1+R_i\\
+ A\text{ at a covered centre }(j=1)&L_{i,0}\\
+ A\text{ at a white centre }(i=4)&L_{3,1}\\
+ A\text{ at a white centre }(i=3),\ \text{then S plays } b&R_2+3(j+1)/2
+\end{array}
+\]
+The free S choice \(b\) drops just \(1/2\). A covered centre losing its last arm remains another probe at \(c\), identical in effect to \(b\); we do not delete its action. In every single-step row the drop is less than two. In the last row \(c\) still has two white centres as witnesses for \(b\); the new score is 8 or \(19/2\), exactly two below the initial score.
+
+\paragraph{A branch with its first vertex covered.}
+Write \(M\) for \(a-b-c\) with \(a\) covered and four white double centres at \(c\), and assign \(53/4\). S plays \(a\) to obtain \(L_{4,0}=13\), dropping \(1/4\). The D choices \(a,b,c,F\) leave, respectively, \(13,25/2,12,2+R_3=23/2\). After an entrance \(A\), S plays \(a\), witnessed by the still active \(bc\), obtaining \(L_{3,1}=23/2\). Every row satisfies the rules.
+
+\paragraph{The shared centre.}
+Finally \(Y(s,k)\) is the covered \(Z\) with \(s\) remaining private arms and \(k\) intact branches, \(0\le s\le2,\ 0\le k\le3\). Assign
+\[
+ P(s,k)=3s/2+27k/2 .
+\]
+For \(k=0\) this is \(H_s\). Otherwise S may play any \(a\), detaching \(L_{4,0}\) and leaving \(Y(s,k-1)\); the drop is \(1/2\). The three points \(Z,a,b\) are covered, preventing a joint hit on the detached piece and the others. Check D as follows.
+\begin{itemize}
+\item The choices \(a,b,c\) detach scores \(13,25/2,12\), leaving one fewer branch. In the third case \(b\) is covered and \(a\) has only covered neighbours, hence no active edge. The maximum drop is \(3/2\).
+\item On an exterior \(F\), the edge \(ab\) is still active. S immediately takes \(a\) on that branch, detaching two far edges and \(R_3\), worth \(23/2\). On an exterior \(A\), S takes the same \(a\), detaching \(L_{3,1}\), also worth \(23/2\). Both pairs drop exactly two.
+\item An entrance at \(Z\) removes \(3/2\). Playing \(Z\) itself simultaneously covers \emph{all} first vertices, leaving \(s\) far edges and \(k\) pieces \(M\). The loss is \(s/2+k/4\le7/4<2\).
+\end{itemize}
+Each comparison board starts as \(Y(2,3)\), of score \(87/2\). The free-choice rounding argument on \(h\) boards proves the stated finite bounds. In particular a pair guarantees 87 moves from either start, and \(2k\) boards guarantee \(87k\). Since \(0\le r\le99\), division by \(100h+r\) proves the lower-limit assertion. Use Section~\ref{sec:limits} only for the unrestricted class, not to assert convergence within the connected subclass.
+\end{proof}
+
+\paragraph{Size of the improvement.}
+The historical value \(10/23\) is exceeded by exactly \(1/4600\), since \(23\cdot87-10\cdot200=1\). Put \(\eta=h\bmod2\). Subtracting \(10n\) from 23 times our two finite guarantees gives \((h-23\eta-20r)/2\) and \((h+23\eta-20r)/2\). The last nonpositive cases for the two guarantees are \((h,r)=(2003,99),(1980,99)\) respectively. Thus \(n\ge200400\) suffices for both guarantees to beat the old rate strictly. This is a sufficient threshold of these formulas, not a smallest example and not an equality claim for the connected boards.
+

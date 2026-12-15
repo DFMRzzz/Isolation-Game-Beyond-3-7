@@ -1,0 +1,5 @@
+D2 S9 DIRECT F(D,45)=NO rkey=7b:ffffffffffffffff:ffffffbbb7f91088 expandedF=71680 expandedTax=32314 split=51989 shadow=0 tiny_boards=209 tiny_grid_states=81710
+wall_s=0.149 peak_rss_KiB=8576
+D9 S16 DIRECT F(D,45)=UNKNOWN rkey=7f:ffffffffffffffff:fffffffff22111fe expandedF=125087 expandedTax=54913 split=91614 shadow=0 tiny_boards=239 tiny_grid_states=91094
+first_limit_state T 58:e0e0703837f801fe:20000000 1 30 root_opening=9
+wall_s=0.245 peak_rss_KiB=10204

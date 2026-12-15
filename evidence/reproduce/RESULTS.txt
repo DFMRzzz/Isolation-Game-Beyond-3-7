@@ -1,0 +1,31 @@
+Evidence prep 1: 2026-12-15 SGT. Interim package, not long paper.
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+
+-- freshly checked finite certificates, arithmetic and negative control --
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK
+ACCEPT D=10 S=10 states=4599
+ACCEPT D=13 S=13 states=10809
+REJECT: missing or wrong legal D root branch
+quick verification passed
+
+-- exact composition and four-copy verification --
+A 1 2
+B 1 2
+C 1 2
+AC 3 3
+BC 3 4
+4AC 12 12
+4BC 13 13
+
+-- archived 54-point policy, independently checked and freshly regenerated --
+Fresh W54 generation, comparison and negative test
+PASS n=54 p=1 D=23 S=24 policy_states=47 original_D_moves=2024 normalized_D_successors=729 repair_rules=94 threshold_states=84774 queries=675443
+generated state_count=47 searched_hot=153 threshold_states=86119
+Fresh generation byte-identical
+Tamper test rejected missing reply
+

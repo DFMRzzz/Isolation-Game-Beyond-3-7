@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+  \setmainfont[Path=/usr/share/fonts/opentype/noto/,UprightFeatures={FontIndex=2},BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2},AutoFakeSlant=.16]{NotoSerifCJK-Regular.ttc}%
+}{\setmainfont[AutoFakeSlant=.16]{Noto Serif CJK SC}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .12em
+\linespread{1.08}
+\renewcommand{\abstractname}{摘要}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\contentsname}{目录}\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}
+\title{超越 \(3/7\) 界的隔离博弈\\[4pt]\large 反例、组合与渐近极值}
+\author{DFMRzzz（研究统筹）}
+\date{2026 年 12 月 15 日 · 候选稿}
+\begin{document}\maketitle
+\input{chapters/zh-abstract.tex}
+
+\begin{quote}
+\small\noindent\textbf{人工智能贡献声明}\par
+\noindent 本研究采用人类主导的多智能体人工智能科研模式。AI 智能体实质性参与了数学发现、证明推导、计算验证及论文撰写。研究成果尚未经过独立的外部同行评审。\end{quote}
+\tableofcontents\clearpage
+\input{chapters/zh-01.tex}
+\input{chapters/zh-02.tex}
+\input{chapters/zh-03.tex}
+\input{chapters/zh-04.tex}
+\input{chapters/zh-05.tex}
+\input{chapters/zh-06.tex}
+\input{chapters/zh-07.tex}
+\input{chapters/zh-08.tex}
+\input{chapters/zh-09.tex}
+\appendix
+\IfFileExists{chapters/zh-app-h100.tex}{\input{chapters/zh-app-h100.tex}}{}
+\IfFileExists{chapters/zh-app-ports.tex}{\input{chapters/zh-app-ports.tex}}{}
+\IfFileExists{chapters/zh-app-supplement.tex}{\input{chapters/zh-app-supplement.tex}}{}
+\input{references.tex}
+\end{document}

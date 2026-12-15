@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\setmainfont{Latin Modern Roman}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\title{The Isolation Game Beyond the \(3/7\) Bound\\[4pt]\large Counterexamples, Composition, and Asymptotic Extremal Values}
+\author{DFMRzzz (research coordination)}
+\date{15 December 2026 · Release candidate}
+\begin{document}\maketitle
+\input{chapters/en-abstract.tex}
+
+\begin{quote}
+\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\small\noindent\textbf{AI Contribution Disclosure}\par
+\noindent This work was developed through a human-directed, multi-agent AI research process. AI agents substantially contributed to mathematical discovery, proof development, computational verification, and manuscript preparation. The results have not yet undergone independent external peer review.\end{quote}
+\tableofcontents\clearpage
+\input{chapters/en-01.tex}
+\input{chapters/en-02.tex}
+\input{chapters/en-03.tex}
+\input{chapters/en-04.tex}
+\input{chapters/en-05.tex}
+\input{chapters/en-06.tex}
+\input{chapters/en-07.tex}
+\input{chapters/en-08.tex}
+\input{chapters/en-09.tex}
+\appendix
+\IfFileExists{chapters/en-app-h100.tex}{\input{chapters/en-app-h100.tex}}{}
+\IfFileExists{chapters/en-app-ports.tex}{\input{chapters/en-app-ports.tex}}{}
+\IfFileExists{chapters/en-app-supplement.tex}{\input{chapters/en-app-supplement.tex}}{}
+\input{references.tex}
+\end{document}

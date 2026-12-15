@@ -1,0 +1,73 @@
+\section{Counterexamples at fixed and growing orders}\label{sec:counterexamples}
+\subsection{A variable-size port block}
+For \(m\ge3\), make a block \(B(m)\) consisting of a root \(r\), a port \(\ell\), and \(m\) centres \(c\) adjacent to \(r\); join \(r\) to \(\ell\). Each centre has two disjoint private paths \(c-a-b-d\) of three edges. Apart from \(c\), the two paths have disjoint vertices. All edges between blocks join ports only.
+\begin{figure}[htbp]
+\centering\modulefigure
+\caption{The 23-vertex block \(B(3)\). Each thick final edge \(bd\) forces a move inside its own arm.}
+\end{figure}
+
+\begin{lemma}[Counting in an interleaved game]\label{lem:block}
+If blocks \(B(m_i)\) are joined by port edges without identifying vertices, Staller can force at least \(\sum_i(3m_i+1)\) moves with either starter. This also holds if, in any arm, the edge \(ad\) is added to form a triangle on \(a,b,d\).
+\end{lemma}
+\begin{proof}
+Each far edge \(bd\) requires a move at \(a,b\), or \(d\) in that arm. This charges at least \(2m_i\) moves per block to arms. The objective is another \(m_i+1\) moves at centres, the root, or the port. A move is charged only to the block containing its chosen vertex. Foreign moves cover at most the port of a block and cannot touch its centres or arms.
+
+Call a centre unplayed if it has not been selected. For each such centre let \(p_c\) be the number of its arms that have already had an internal move. When \(p_c<2\), an untouched arm has an active \(ab\) edge and makes its centre a legal move, even if the centre is covered. Indeed, the only non-arm move that can cover \(a\) in this arm is selecting its own centre. Define \(P=\sum_{c\text{ unplayed}} p_c\).
+
+\emph{Initialization.} If Staller starts a block on a free turn, she selects \(r\). If Dominator is first there and selects \(r\) or \(\ell\), that already supplies one exterior move. If he selects a centre first, she selects \(r\), using an active centre--entrance edge in a different group. These cases initialize the ordinary account with one exterior move and \(P=0\). If Dominator first plays inside an arm, she selects \(\ell\), which reaches an active root--centre edge in an untouched group. She then takes \(r\) on the next free turn assigned there or immediately after the next Dominator move there, unless he has taken \(r\) himself. Before \(r\) is collected, at most two Dominator moves there can disturb two centre groups. A third group still has an active centre--entrance edge, witnessing legality of \(r\). This initializes the two-exterior account with both \(r,\ell\) collected and \(P\le2\).
+
+\emph{Responses and free turns.} The budget just before a Dominator move is \(P\le b\), with \(b=0\) in the ordinary account and \(b=2\) in the two-exterior account. Each Dominator move increases \(P\) by at most one, in its own block only. Initialization and pending roots take priority. In an initialized block just affected by Dominator, if some \(p_c=1\), Staller may select that centre, decreasing \(P\) by exactly one. If no such centre exists, \(P\) is even and cannot exceed its even budget. In the absence of required responses, Staller can work on any unfinished block, starting it or collecting a pending root, or selecting an unplayed centre with \(p_c<2\). Such a centre exists: for the ordinary account, if the target has not been met, at least one centre is unplayed and \(P=0\); for the two-exterior account at least two are unplayed and \(P\le2\). Choosing a centre never increases \(P\). A block can be ignored once the target has been met. If all targets have been met, any legal Staller move is sufficient.
+
+\emph{Termination.} The stated active edges prevent an uninitialized or root-pending block from causing a premature terminal case. At termination both arms of every unplayed centre have received an internal move, so \(P\) is even. If Dominator played last, \(P\le b+1\) still yields \(P\le b\). An unfinished ordinary block has missed no centre, and an unfinished two-exterior block has missed at most one. Including the exterior moves, both have collected \(m+1\) non-arm moves. The argument starts on a free turn if Staller is the starter and never assumes local alternation.
+\end{proof}
+
+\subsection{Counting counterexamples at every large order}
+\begin{theorem}\label{thm:many}
+For every integer \(n\ge293\), let \(h\) be the greatest integer with \(23h\le n\) and \(2h\equiv n\pmod 7\). There are at least \(2^{h-4}\ge2^{n/105}\) pairwise nonisomorphic \(n\)-vertex trees, each satisfying
+\[
+\mainformula.
+\]
+\end{theorem}
+\begin{proof}
+Write \(n=23h+7s\). Maximality gives \(0\le s\le22\). In the seven consecutive integers \(7,\ldots,13\) there is a unique \(h_0\) with the required congruence. Since \(n-23h_0\ge-6\) and is divisible by 7, it is nonnegative. Thus \(h\ge7\).
+
+Replace every vertex of any \(h\)-vertex tree \(F\) by a block and connect ports along its edges, without identifying vertices. Choose \(m_i\ge3\) with \(\sum_i(m_i-3)=s\), for example by placing every extra centre in one block. Each block is a tree and contains \(7m_i+2\) vertices, so the output is a tree on \(n\) vertices. Lemma~\ref{lem:block} gives \(10h+3s=(3n+h)/7\). Since \(3n+h\) is divisible by 7, the difference from the rounded bound is exactly \(\floor{h/7}\) for this lower-bound expression.
+
+Each port has an outside neighbour because \(F\) is a tree and \(h\ge2\). The only leaves in the output are the arm ends \(d\). The vertices \(d,b,a,c,r,\ell\) have distances \(0,1,2,3,4,5\) to their own block's nearest leaf. Any path to a foreign leaf passes through the local port, at least one skeleton edge, and five further edges to the leaf. Consequently the vertices at distance exactly five from the leaf set are precisely the ports. Their induced graph is \(F\), so nonisomorphic skeletons give nonisomorphic outputs.
+\begin{figure}[htbp]
+\centering\skeletonfigure
+\caption{Retain only vertices at distance five from a nearest leaf. Edges among them recover the skeleton.}
+\end{figure}
+
+For an elementary count, write \(h-2=a_1+\cdots+a_k\) as an ordered composition into at least two positive parts. Use a spine path on \(k\) vertices, attach \(a_1,a_k\) leaves at its ends and \(a_i-1\) leaves at every internal vertex \(i\). The result has \(h\) vertices. Deleting its original leaves recovers the whole spine; its orientation is the only possible ambiguity in the encoded composition. There are \(2^{h-3}-1\) eligible compositions, yielding at least \(\ceil{(2^{h-3}-1)/2}=2^{h-4}\) types. Finally \(n\le23h+154\le105(h-4)\) for \(h\ge7\).
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+\(n\)&\(h\)&\(s\)&\(10h+3s\)&\(\ceil{3n/7}\)&comparison\\
+\midrule
+292&6&22&126&126&no strict guarantee\\
+293&10&9&127&126&strict\\
+315&7&22&136&135&strict\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table describes this construction only. It does not assert the absence of smaller counterexamples. The early expression \(2^{(n-292)/23}\) follows already from \(h\ge(n-154)/23\) and \(2^{h-6}\); it is not an equality with the stronger count \(2^{h-4}\).
+
+\subsection{Finite witnesses and an independent subcubic bound}
+The repository gives exact labelled edge lists and independent finite recurrences for the first two witnesses below. The other two are the path skeleton on seven blocks of three centres, with and without the added \(ad\) edges. Their lower bounds follow from Lemma~\ref{lem:block}; their exact full-graph values are not claimed.
+\begin{center}
+\begin{tabular}{llcl}
+\toprule
+Witness&\(D,S\)&test&meaning\\
+\midrule
+23-vertex tree&\(10,10\)&\(10>69/7\)&unrounded tree, D\\
+30-vertex graph, \(\delta=2\)&\(13,13\)&\(13>90/7\)&unrounded minimum degree two, both\\
+161-vertex tree&\(\ge70,\ge70\)&\(70>69\)&rounded, both\\
+161-vertex graph, \(\delta=2\)&\(\ge70,\ge70\)&\(70>69\)&rounded, both\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two values are equal to their respective rounded thresholds. The second is a witness, not a minimality claim for Conjecture 5.3.
+
