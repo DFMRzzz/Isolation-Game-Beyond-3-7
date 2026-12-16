@@ -17,6 +17,12 @@ This is the long bilingual release candidate, separate from the frozen six-page 
 
 PROOF-INDEX.md is the public crosswalk. The old short version is a separately frozen delivery; short-edition-SHA256SUMS.txt identifies its bytes. Private audit, account links and correspondence are not included. See [licence status](LICENCE-STATUS.md). This material was prepared with AI assistance and received internal review.
 
+## Related work (16 December 2026)
+
+Brian Hearn, Pedram Noohi and Cameron Strachan give the same 23-vertex construction in [Proposition 2.2 of *Counterexamples to the 3/7-conjecture for the isolation game*](https://arxiv.org/html/2612.22705v1#S2). Their $T_{23}$ is the block $B(3)$ in [§2 of rc4](paper/chapters/en-02.tex). Their hub $c$ and leaf $b$ correspond to our root $r$ and port $\ell$. Both constructions add edges between the ports according to the skeleton graph. Taking the seven-vertex path as the skeleton gives the same 161-vertex tree and the same lower bound of 70 moves for either starting player.
+
+The exact game lengths for the single 23-vertex block, the exponential count of nonisomorphic counterexamples for every $n \ge 293$, and the lower bound $47/108$ and upper bound $4/9 - \varepsilon$ for some $\varepsilon>0$ on the common extremal limit for trees are separate results in rc4. We make no claim about the order of discovery.
+
 ## Build and replay
 Use XeLaTeX with amsmath, TikZ, fontspec, Latin Modern and Noto Serif CJK SC. For verification use Python 3.10+, Node 18+, GNU C++20 and Bash. No shell escape or online package downloads are required at build time.
 
